@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200, height=675, initial-scale=1.0">
+  <title>LinkedIn Post Showcase (1200x675) | Prestyan Dwi Febrianto</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1200px;
+      height: 675px;
+      overflow: hidden;
+      background: #080c16;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    #showcaseCanvas {
+      width: 1200px;
+      height: 675px;
+      position: relative;
+      overflow: hidden;
+      background: #070b14;
+      display: flex;
+      padding: 24px 38px;
+      gap: 30px;
+      align-items: center;
+    }
+
+    /* Ambient Background Orbs & Tech Grid */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.35) 0%, transparent 70%);
+      top: -120px; left: -100px;
+    }
+    .orb-2 {
+      width: 450px; height: 450px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%);
+      bottom: -100px; right: 200px;
+    }
+    .orb-3 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+      top: 50px; right: -50px;
+    }
+
+    /* Left Column: Branding, Title, Stats & Author (Width: 490px) */
+    .left-col {
+      width: 490px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 50px;
+      padding: 5px 13px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      align-self: flex-start;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.2);
+    }
+    .top-badge .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .main-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline-desc {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    /* 4 Highlight Pills */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .stat-chip {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      backdrop-filter: blur(8px);
+    }
+    .stat-chip-icon {
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .stat-chip-val {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .stat-chip-lbl {
+      font-size: 0.62rem;
+      color: #94a3b8;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Tech Stack Badges */
+    .tech-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+    }
+    .tech-pill i { color: #38bdf8; }
+
+    /* Author Footer Card */
+    .author-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.85));
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .author-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #0ea5e9;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
+      flex-shrink: 0;
+    }
+    .author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    .author-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .author-role {
+      font-size: 0.68rem;
+      color: #38bdf8;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+    .live-chip {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      font-size: 0.68rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    /* Right Column: 3D App UI Mockup Stack (Width: 580px) */
+    .right-col {
+      flex: 1;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    /* Main Browser Window Mockup */
+    .mockup-window {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(14, 165, 233, 0.15);
+      display: flex;
+      flex-direction: column;
+      transform: rotateY(-6deg) rotateX(4deg);
+      transition: all 0.3s ease;
+    }
+    .mockup-header {
+      background: #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot-i { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .mockup-address {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 380px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Inside Mockup Content: 3 Compact App Cards */
+    .mockup-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #090e1a;
+    }
+
+    .app-preview-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .app-preview-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .app-icon {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .app-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .app-desc {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .app-badge-live {
+      padding: 3px 9px;
+      border-radius: 50px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    /* Mini Dual Showcase Cards below */
+    .dual-cards-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .mini-sub-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mini-sub-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .mini-sub-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.15;
+    }
+    .mini-sub-sub {
+      font-size: 0.65rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* Floating Banner Tag */
+    .floating-tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="showcaseCanvas">
+    
+    <!-- Background grid & ambient glow orbs -->
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- LEFT COLUMN: Main Text, Metrics, Author -->
+    <div class="left-col">
+      <div class="top-badge">
+        <span class="dot"></span>
+        PORTFOLIO LAUNCH &bull; OFFICIAL SHOWCASE
+      </div>
+
+      <h1 class="main-title">
+        MIPS Academic Suite<br>
+        <span class="gradient-text">&amp; Digital Publications</span>
+      </h1>
+
+      <p class="tagline-desc">
+        Ekosistem terpadu 5 aplikasi web interaktif: Sistem Informasi Akademik Sekolah Terpadu (SIM Tendik, Buku Induk Santri, PMB) &amp; Platform Publikasi Digital.
+      </p>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-chip">
+          <div class="stat-chip-icon" style="background: rgba(14, 165, 233, 0.18); color: #38bdf8;">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <div>
+            <div class="stat-chip-val">5 Aplikasi</div>
+            <div class="stat-chip-lbl">Live Demo Web</div>
+          </div>
+        </div>
+
+        <div class="stat-chip">
+          <div class="stat-chip-icon" style="background: rgba(16, 185, 129, 0.18); color: #34d399;">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div>
+            <div class="stat-chip-val">360+ Santri</div>
+            <div class="stat-chip-lbl">Buku Induk Digital</div>
+          </div>
+        </div>
+
+        <div class="stat-chip">
+          <div class="stat-chip-icon" style="background: rgba(245, 158, 11, 0.18); color: #fbbf24;">
+            <i class="fas fa-sitemap"></i>
+          </div>
+          <div>
+            <div class="stat-chip-val">40+ Pegawai</div>
+            <div class="stat-chip-lbl">Bagan Organisasi</div>
+          </div>
+        </div>
+
+        <div class="stat-chip">
+          <div class="stat-chip-icon" style="background: rgba(168, 85, 247, 0.18); color: #c084fc;">
+            <i class="fas fa-mobile-screen"></i>
+          </div>
+          <div>
+            <div class="stat-chip-val">100% Responsive</div>
+            <div class="stat-chip-lbl">Desktop &amp; Mobile</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Row -->
+      <div class="tech-row">
+        <span class="tech-pill"><i class="fab fa-php"></i> PHP CI3</span>
+        <span class="tech-pill"><i class="fas fa-database"></i> MySQL</span>
+        <span class="tech-pill"><i class="fab fa-js"></i> Modern JS</span>
+        <span class="tech-pill"><i class="fab fa-bootstrap"></i> Bootstrap 5</span>
+        <span class="tech-pill"><i class="fas fa-shield-halved"></i> DataTables</span>
+      </div>
+
+      <!-- Author Card -->
+      <div class="author-card">
+        <div class="author-profile">
+          <div class="author-avatar">
+            <img src="assets/img/foto_prestyan.png" alt="Prestyan Dwi Febrianto">
+          </div>
+          <div>
+            <div class="author-name">Prestyan Dwi Febrianto</div>
+            <div class="author-role">Administrative Specialist &bull; Web System Developer</div>
+          </div>
+        </div>
+        <div class="live-chip">
+          <i class="fas fa-link"></i> portfolio.html
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: 3D Window Mockup of the Apps -->
+    <div class="right-col">
+      
+      <div class="floating-tag">
+        <i class="fas fa-circle-check"></i> Live On GitHub Pages
+      </div>
+
+      <div class="mockup-window">
+        <!-- Mockup Browser Header -->
+        <div class="mockup-header">
+          <div class="dots">
+            <span class="dot-i dot-r"></span>
+            <span class="dot-i dot-y"></span>
+            <span class="dot-i dot-g"></span>
+          </div>
+          <div class="mockup-address">
+            <i class="fas fa-lock" style="color:#10b981; font-size: 0.65rem;"></i>
+            <span>prestianhanif.github.io/portfolio</span>
+          </div>
+        </div>
+
+        <!-- Inside App Cards -->
+        <div class="mockup-body">
+          
+          <!-- App 1: Data Santri & Buku Induk -->
+          <div class="app-preview-card" style="border-left: 3px solid #10b981;">
+            <div class="app-preview-left">
+              <div class="app-icon" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <div>
+                <div class="app-name">SIM Santri &amp; Buku Induk Digital</div>
+                <div class="app-desc">Standardisasi NIS, rekapitulasi rombel, filter multi-kriteria &amp; cetak lembar induk.</div>
+              </div>
+            </div>
+            <span class="app-badge-live" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);">
+              ERP Active
+            </span>
+          </div>
+
+          <!-- App 2: SIM Tendik & Guru -->
+          <div class="app-preview-card" style="border-left: 3px solid #0284c7;">
+            <div class="app-preview-left">
+              <div class="app-icon" style="background: rgba(14, 165, 233, 0.15); color: #38bdf8;">
+                <i class="fas fa-chalkboard-teacher"></i>
+              </div>
+              <div>
+                <div class="app-name">SIM Tendik &amp; Direktori SDM</div>
+                <div class="app-desc">Bagan hierarki organisasi interaktif, filter onsite/stay &amp; broadcast WhatsApp.</div>
+              </div>
+            </div>
+            <span class="app-badge-live" style="background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3);">
+              SDM Active
+            </span>
+          </div>
+
+          <!-- App 3: Portal PMB Online -->
+          <div class="app-preview-card" style="border-left: 3px solid #f59e0b;">
+            <div class="app-preview-left">
+              <div class="app-icon" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24;">
+                <i class="fas fa-file-signature"></i>
+              </div>
+              <div>
+                <div class="app-name">Portal PMB Terpadu</div>
+                <div class="app-desc">Formulir cerdas conditional logic (Santri Baru vs Pindahan) &amp; hasil seleksi instan.</div>
+              </div>
+            </div>
+            <span class="app-badge-live" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);">
+              Online PMB
+            </span>
+          </div>
+
+          <!-- Dual Mini Cards: Webinar & Ebook -->
+          <div class="dual-cards-row">
+            <div class="mini-sub-card">
+              <div class="mini-sub-icon" style="background: rgba(168, 85, 247, 0.18); color: #c084fc;">
+                <i class="fas fa-video"></i>
+              </div>
+              <div>
+                <div class="mini-sub-name">Katalog Webinar KOWPI</div>
+                <div class="mini-sub-sub">Client-side filtering &amp; event schedule</div>
+              </div>
+            </div>
+
+            <div class="mini-sub-card">
+              <div class="mini-sub-icon" style="background: rgba(6, 182, 212, 0.18); color: #22d3ee;">
+                <i class="fas fa-book-open"></i>
+              </div>
+              <div>
+                <div class="mini-sub-name">Perpustakaan Ebook Digital</div>
+                <div class="mini-sub-sub">Genre filter &amp; download gateway</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
