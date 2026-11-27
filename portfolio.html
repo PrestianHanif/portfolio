@@ -3,34 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MIPS Academic Suite — Integrated School ERP Portfolio | Prestian Hanif</title>
-  <meta name="description" content="Portofolio Sistem Informasi Akademik Sekolah Terpadu (SIM Tendik, Buku Induk Santri, dan PMB Online) berbasis PHP CodeIgniter & MySQL oleh Prestian Hanif.">
+  <title>Portfolio — Prestyan Dwi Febrianto | Fullstack Web Developer &amp; Systems Specialist</title>
+  <meta name="description" content="Portofolio 15+ Sistem Aplikasi Web Production (ERP Sekolah MIPS, e-Rapor CI4, Ekosistem KOWPI, Platform Yayasan & Donasi Xendit, Presensi Sidang Doktor) oleh Prestyan Dwi Febrianto.">
   <link rel="icon" type="image/png" href="assets/img/860e6215fdf18fe359e7f4e2a0b816ce.png">
-  
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  
-  <!-- Bootstrap 5 CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 & FontAwesome 6 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- FontAwesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <style>
     :root {
-      --bg-dark: #090d16;
-      --bg-card: rgba(15, 23, 42, 0.75);
-      --bg-card-hover: rgba(30, 41, 59, 0.85);
-      --border-glow: rgba(14, 165, 233, 0.25);
-      --primary: #0284c7;
-      --primary-light: #38bdf8;
-      --accent: #10b981;
-      --accent-gold: #f59e0b;
-      --text-main: #f8fafc;
+      --bg-obsidian: #060a13;
+      --bg-surface: #0d1424;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-elevated: rgba(22, 33, 56, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(56, 189, 248, 0.38);
+
+      --sky: #38bdf8;
+      --sky-deep: #0284c7;
+      --violet: #c084fc;
+      --violet-deep: #9333ea;
+      --emerald: #34d399;
+      --emerald-deep: #059669;
+      --amber: #fbbf24;
+      --amber-deep: #d97706;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
+
       --font-heading: 'Outfit', sans-serif;
       --font-body: 'Plus Jakarta Sans', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -38,593 +45,786 @@
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    section, [id] { scroll-margin-top: 105px; }
+    section, [id] { scroll-margin-top: 96px; }
+
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
       font-family: var(--font-body);
       overflow-x: hidden;
-      line-height: 1.6;
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(2, 132, 199, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 85% 35%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 45%);
+      line-height: 1.65;
+      padding-bottom: 92px;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 12% 8%, rgba(2, 132, 199, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 40% at 88% 18%, rgba(147, 51, 234, 0.12) 0%, transparent 58%),
+        radial-gradient(ellipse 55% 45% at 50% 88%, rgba(16, 185, 129, 0.08) 0%, transparent 60%);
       background-attachment: fixed;
     }
 
-    /* Floating Header / Navbar */
+    /* Subtle Engineering Grid Overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 25%, black 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at 50% 25%, black 35%, transparent 90%);
+    }
+
+    /* ==================== NAVBAR ==================== */
     .suite-navbar {
       position: sticky;
       top: 0;
       z-index: 1050;
-      background: rgba(9, 13, 22, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 0.75rem 0;
-      transition: all 0.3s ease;
+      background: rgba(6, 10, 19, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.72rem 0;
     }
-    .brand-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: #fff;
-      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
     }
     .brand-title {
       font-family: var(--font-heading);
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       color: #fff;
-      line-height: 1.2;
+      line-height: 1.15;
+      letter-spacing: -0.2px;
     }
     .brand-sub {
-      font-size: 0.72rem;
-      color: var(--primary-light);
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    /* Tab Switcher Pills */
-    .suite-nav-pills {
-      display: flex;
-      gap: 0.4rem;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 5px;
-      border-radius: 50px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      overflow-x: auto;
-      max-width: 100%;
-    }
-    .suite-nav-pills .nav-link {
-      color: var(--text-muted);
-      border-radius: 50px;
-      font-size: 0.82rem;
+      font-size: 0.68rem;
+      color: var(--sky);
       font-weight: 700;
-      padding: 0.5rem 1rem;
-      white-space: nowrap;
-      transition: all 0.25s ease;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+    .nav-pill-group {
       display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-pill-group::-webkit-scrollbar { display: none; }
+    .nav-pill-group a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      border: none;
-      background: transparent;
+      gap: 6px;
     }
-    .suite-nav-pills .nav-link:hover {
+    .nav-pill-group a:hover {
       color: #fff;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
     }
-    .suite-nav-pills .nav-link.active {
+    .nav-pill-group a.active {
       background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      color: #ffffff;
-      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.4);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.38);
     }
 
-    /* Hero Section */
-    .hero-wrap {
-      padding: 4rem 0 3rem;
-      position: relative;
+    /* ==================== HERO EXECUTIVE SECTION ==================== */
+    .hero-section {
+      padding: 3.5rem 0 2.5rem;
     }
-    .hero-badge {
+    .availability-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 16px;
-      border-radius: 50px;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(14, 165, 233, 0.3);
-      color: var(--primary-light);
-      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #6ee7b7;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
-    .hero-badge .status-dot {
+    .pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-      animation: pulseDot 2s infinite;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseRing 2s infinite;
     }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.2); }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
     .hero-title {
       font-family: var(--font-heading);
-      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
       font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.5px;
-      margin-bottom: 1.25rem;
+      line-height: 1.12;
+      letter-spacing: -0.8px;
+      margin-bottom: 1.15rem;
     }
     .text-gradient {
-      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+      background: linear-gradient(125deg, #38bdf8 0%, #818cf8 45%, #34d399 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-desc {
-      font-size: 1.1rem;
+    .hero-lead {
+      font-size: 1rem;
       color: var(--text-muted);
-      max-width: 680px;
-      line-height: 1.8;
-      margin-bottom: 2rem;
+      line-height: 1.75;
+      margin-bottom: 1.75rem;
+      max-width: 600px;
+    }
+    .hero-lead strong { color: #e2e8f0; font-weight: 600; }
+
+    .btn-hero-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      padding: 0.72rem 1.45rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.38);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.5);
+      color: #fff;
+    }
+    .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-weight: 700;
+      padding: 0.72rem 1.35rem;
+      border-radius: 12px;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .btn-hero-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #fff;
+      transform: translateY(-2px);
     }
 
-    /* Glassmorphic Cards */
-    .glass-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Executive Profile Card (Right Hero) */
+    .exec-profile-card {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.65));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 22px;
+      padding: 1.65rem;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       position: relative;
       overflow: hidden;
     }
-    .glass-card:hover {
-      border-color: var(--border-glow);
-      box-shadow: 0 18px 50px rgba(2, 132, 199, 0.15);
-      transform: translateY(-4px);
-    }
-    .glass-card::before {
+    .exec-profile-card::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, #0284c7, #10b981, #f59e0b);
-      opacity: 0;
-      transition: opacity 0.3s;
+      height: 3px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
     }
-    .glass-card:hover::before { opacity: 1; }
-
-    /* Module Highlight Cards */
-    .module-card {
-      padding: 2rem;
+    .exec-avatar-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #34d399);
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+    }
+    .exec-avatar-ring img {
+      width: 100%;
       height: 100%;
-      display: flex;
-      flex-direction: column;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
     }
-    .module-icon-box {
-      width: 54px;
-      height: 54px;
+    .kpi-mini-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
+      padding: 0.85rem 0.9rem;
+      transition: all 0.2s ease;
     }
-    .icon-blue { background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3); }
-    .icon-green { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .icon-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
-    .icon-purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
-    .icon-cyan { background: rgba(6, 182, 212, 0.15); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.3); }
-
-    .btn-outline-purple {
-      border: 1px solid #a855f7;
-      color: #c084fc;
-      transition: all 0.25s ease;
+    .kpi-mini-box:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.06);
     }
-    .btn-outline-purple:hover {
-      background: #a855f7 !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline-cyan {
-      border: 1px solid #06b6d4;
-      color: #22d3ee;
-      transition: all 0.25s ease;
-    }
-    .btn-outline-cyan:hover {
-      background: #06b6d4 !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .module-title {
+    .kpi-val {
       font-family: var(--font-heading);
-      font-size: 1.35rem;
+      font-size: 1.55rem;
       font-weight: 800;
-      color: #fff;
-      margin-bottom: 0.75rem;
+      line-height: 1.1;
     }
-    .module-desc {
-      font-size: 0.9rem;
+    .kpi-lbl {
+      font-size: 0.72rem;
       color: var(--text-muted);
-      line-height: 1.7;
-      flex-grow: 1;
-      margin-bottom: 1.25rem;
+      font-weight: 600;
+      margin-top: 2px;
     }
-
-    /* Tech Badges */
-    .badge-tech {
+    .social-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
       font-size: 0.75rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #cbd5e1;
-    }
-
-    /* Live Demo Container */
-    .live-demo-viewport {
-      background: #0d1527;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
-    }
-    .viewport-header {
-      background: #111c34;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .browser-dots {
-      display: flex;
-      gap: 7px;
-    }
-    .browser-dots span {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-    .dot-red { background: #ef4444; }
-    .dot-yellow { background: #f59e0b; }
-    .dot-green { background: #10b981; }
-
-    .viewport-url-bar {
-      background: rgba(0, 0, 0, 0.3);
-      padding: 5px 16px;
-      border-radius: 50px;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      width: 50%;
-      max-width: 480px;
-    }
-
-    /* Interactive Simulation Container */
-    .simulation-body {
-      padding: 2rem;
-      min-height: 580px;
-      background: #0f172a;
-      color: #f1f5f9;
-    }
-
-    /* Stats Counter in Demo */
-    .demo-stat-card {
+      font-weight: 600;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 1.25rem;
-      text-align: center;
-      transition: all 0.25s;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.2s ease;
     }
-    .demo-stat-card:hover {
-      background: rgba(14, 165, 233, 0.08);
-      border-color: rgba(14, 165, 233, 0.3);
+    .social-chip:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
     }
-    .demo-stat-num {
-      font-size: 2.2rem;
+
+    /* Tech Stack Strip */
+    .tech-strip {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+    .tech-strip-label {
+      font-size: 0.72rem;
       font-weight: 800;
-      color: #38bdf8;
-      line-height: 1;
-    }
-    .demo-stat-label {
-      font-size: 0.75rem;
-      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--text-muted);
-      margin-top: 6px;
+      margin-right: 6px;
     }
-
-    /* Tables in Demo */
-    .demo-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 0.85rem;
+    .stack-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(148, 163, 184, 0.14);
       color: #e2e8f0;
     }
-    .demo-table thead th {
-      background: #1e293b;
-      padding: 12px 14px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #94a3b8;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.08);
-    }
-    .demo-table tbody tr {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      transition: background 0.15s;
-    }
-    .demo-table tbody tr:hover {
-      background: rgba(14, 165, 233, 0.06);
-    }
-    .demo-table td {
-      padding: 12px 14px;
-      vertical-align: middle;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
 
-    /* Copy Button Tooltip */
-    .btn-copy-kit {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
+    /* ==================== CATEGORY FILTER TOOLBAR ==================== */
+    .filter-toolbar {
+      background: rgba(13, 20, 36, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1rem 1.15rem;
+      backdrop-filter: blur(16px);
+      margin-bottom: 2.25rem;
+    }
+    .cat-filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 0.48rem 0.92rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 8px 18px;
-      border-radius: 8px;
-      border: none;
-      font-size: 0.82rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .cat-filter-btn .count-badge {
+      font-size: 0.7rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+    .cat-filter-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    .cat-filter-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    }
+    .cat-filter-btn.active .count-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .cat-filter-btn[data-filter="kowpi"].active { background: linear-gradient(135deg, #7e22ce, #a855f7); box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35); }
+    .cat-filter-btn[data-filter="yayasan"].active { background: linear-gradient(135deg, #047857, #10b981); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35); }
+    .cat-filter-btn[data-filter="event"].active { background: linear-gradient(135deg, #b45309, #f59e0b); box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35); }
+    .cat-filter-btn[data-filter="live"].active { background: linear-gradient(135deg, #059669, #14b8a6); box-shadow: 0 6px 18px rgba(20, 184, 166, 0.35); }
+
+    .search-input-wrap {
+      position: relative;
+      min-width: 240px;
+    }
+    .search-input-wrap i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .search-input-wrap input {
+      width: 100%;
+      background: rgba(6, 10, 19, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      border-radius: 10px;
+      padding: 0.5rem 0.9rem 0.5rem 2.3rem;
+      font-size: 0.82rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-input-wrap input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+    .search-input-wrap input::placeholder { color: #64748b; }
+
+    /* ==================== CATEGORY GROUP HEADERS ==================== */
+    .category-group {
+      margin-bottom: 3rem;
+      transition: opacity 0.25s ease;
+    }
+    .category-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .cat-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+    .kicker-sekolah { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.28); }
+    .kicker-kowpi { background: rgba(192, 132, 252, 0.14); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.28); }
+    .kicker-yayasan { background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.28); }
+    .kicker-event { background: rgba(251, 191, 36, 0.14); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.28); }
+
+    .cat-heading {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 0;
+    }
+    .cat-subtext {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==================== PROJECT CARDS ==================== */
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.45rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(14px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2.5px;
+      opacity: 0.7;
+      transition: opacity 0.25s;
+    }
+    .project-card.theme-sekolah::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .project-card.theme-kowpi::before { background: linear-gradient(90deg, #7e22ce, #c084fc); }
+    .project-card.theme-yayasan::before { background: linear-gradient(90deg, #059669, #34d399); }
+    .project-card.theme-event::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      background: var(--bg-card-elevated);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    }
+    .project-card.theme-kowpi:hover { border-color: rgba(192, 132, 252, 0.42); }
+    .project-card.theme-yayasan:hover { border-color: rgba(52, 211, 153, 0.42); }
+    .project-card.theme-event:hover { border-color: rgba(251, 191, 36, 0.42); }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .proj-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .icon-sekolah { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25); }
+    .icon-kowpi { background: rgba(192, 132, 252, 0.14); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.25); }
+    .icon-yayasan { background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.25); }
+    .icon-event { background: rgba(251, 191, 36, 0.14); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.25); }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-live {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .status-live::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+    .status-prod {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .status-new {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .proj-client {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .proj-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 0.55rem;
+    }
+    .proj-desc {
+      font-size: 0.855rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+      flex-grow: 1;
+      margin-bottom: 1rem;
+    }
+    .proj-tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1.15rem;
+    }
+    .badge-tech {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .btn-card-live {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0.52rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-card-live:hover {
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.38);
+      transform: translateY(-1px);
+      color: #fff;
+    }
+    .btn-card-detail {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0.52rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-card-detail:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+    .btn-card-detail.full { flex: 1; }
+
+    /* ==================== ARCHITECTURE BLUEPRINT ==================== */
+    .glass-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 2rem;
+      backdrop-filter: blur(16px);
+    }
+    .arch-pillar {
+      background: rgba(6, 10, 19, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.25rem;
+      height: 100%;
+    }
+    .arch-pillar-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 0.45rem;
+    }
+    .arch-pillar ul {
+      padding-left: 1.05rem;
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .arch-pillar li { margin-bottom: 3px; }
+
+    /* ==================== CAREER KIT ==================== */
+    .kit-box {
+      background: rgba(6, 10, 19, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      max-height: 210px;
+      overflow-y: auto;
+      line-height: 1.58;
+    }
+    .btn-copy-kit {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.76rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.2s;
     }
     .btn-copy-kit:hover {
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
-      transform: translateY(-2px);
-      color: #fff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+      transform: translateY(-1px);
     }
 
-    /* Mermaid Architecture Box */
-    .arch-box {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(14, 165, 233, 0.2);
-      border-radius: 16px;
-      padding: 1.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-    }
-
-    /* Modal Styling */
+    /* ==================== MODAL ==================== */
     .modal-content-dark {
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #0d1424;
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 20px;
       color: #f8fafc;
-      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
     }
     .modal-header-dark {
-      background: #1e293b;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 18px 24px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.25rem 1.5rem;
       border-radius: 20px 20px 0 0;
     }
 
-    /* ==================== RESPONSIVE MEDIA QUERIES ==================== */
+    /* Toast Notification */
+    .copy-toast {
+      position: fixed;
+      top: 84px;
+      right: 24px;
+      z-index: 999999;
+      background: rgba(5, 150, 105, 0.95);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
     @media (max-width: 991.98px) {
-      .suite-navbar .container-fluid > .d-flex {
-        display: grid !important;
-        grid-template-columns: 1fr auto;
-        row-gap: 8px;
-        align-items: center;
-      }
-      .suite-navbar a[href="#overview"] {
-        grid-column: 1;
-        grid-row: 1;
-      }
-      .suite-navbar .d-flex.align-items-center.gap-2 {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: end;
-      }
-      .suite-nav-pills {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        width: 100% !important;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        flex-wrap: nowrap !important;
-        padding: 4px;
-        border-radius: 12px;
-      }
-      .suite-nav-pills::-webkit-scrollbar { display: none; }
+      .hero-section { padding: 2.2rem 0 1.5rem; }
+      .nav-pill-group { order: 3; width: 100%; margin-top: 8px; }
     }
-
     @media (max-width: 768px) {
-      body {
-        padding-bottom: 80px !important;
-      }
-      .hero-wrap {
-        padding: 2.2rem 0 1.8rem;
-      }
-      .hero-badge {
-        font-size: 0.72rem;
-        padding: 5px 12px;
-        margin-bottom: 1rem;
-        max-width: 100%;
-        white-space: normal;
-        line-height: 1.35;
-      }
-      .hero-title {
-        font-size: 1.65rem !important;
-        line-height: 1.25;
-        margin-bottom: 1rem;
-      }
-      .hero-desc {
-        font-size: 0.88rem;
-        line-height: 1.6;
-        margin-bottom: 1.5rem;
-      }
-      .fs-2 {
-        font-size: 1.45rem !important;
-      }
-      .module-card {
-        padding: 1.35rem;
-      }
-      .module-icon-box {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        font-size: 1.25rem;
-        margin-bottom: 1rem;
-      }
-      .module-title {
-        font-size: 1.15rem;
-      }
-      .module-desc {
-        font-size: 0.85rem;
-      }
-      .badge-tech {
-        font-size: 0.7rem;
-        padding: 3px 8px;
-      }
-      .arch-box {
-        padding: 1rem;
-      }
-      .arch-box .col-md-4, .arch-box .col-md-6 {
-        margin-top: 0.5rem !important;
-      }
-      .arch-box .p-3 {
-        padding: 0.85rem !important;
-      }
-      .arch-box .fs-3 {
-        font-size: 1.4rem !important;
-      }
-      #career-kit {
-        padding-bottom: 100px !important;
-      }
-      #career-kit h2.display-6 {
-        font-size: 1.6rem !important;
-      }
-      #copy-headline, #copy-about {
-        font-size: 0.78rem !important;
-        padding: 0.75rem !important;
-        word-break: break-word !important;
-        overflow-wrap: break-word !important;
-      }
-      .btn-copy-kit {
-        padding: 5px 12px;
-        font-size: 0.74rem;
-      }
-    }
-
-    @media (max-width: 575.98px) {
-      .brand-avatar {
-        width: 36px;
-        height: 36px;
-        font-size: 0.95rem;
-        border-radius: 9px;
-      }
-      .brand-title {
-        font-size: 0.98rem;
-      }
-      .brand-sub {
-        font-size: 0.62rem;
-      }
-      .suite-navbar .btn-sm {
-        font-size: 0.72rem !important;
-        padding: 4px 9px !important;
-      }
-      .suite-nav-pills .nav-link {
-        font-size: 0.72rem;
-        padding: 0.4rem 0.7rem;
-        gap: 0.35rem;
-      }
+      .hero-title { font-size: 1.75rem; }
+      .hero-lead { font-size: 0.9rem; }
+      .exec-profile-card { padding: 1.25rem; }
+      .glass-panel { padding: 1.3rem; }
+      .cat-heading { font-size: 1.2rem; }
+      .search-input-wrap { width: 100%; }
+      .filter-toolbar { padding: 0.85rem; }
+      .cat-filter-btn { font-size: 0.75rem; padding: 0.42rem 0.75rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== HEADER NAVBAR ==================== -->
+  <!-- Copy Toast -->
+  <div class="copy-toast" id="copyToast">
+    <i class="fas fa-check-circle"></i>
+    <span>Teks berhasil disalin ke clipboard!</span>
+  </div>
+
+  <!-- ==================== STICKY HEADER NAVBAR ==================== -->
   <nav class="suite-navbar">
-    <div class="container-fluid px-3 px-xl-5">
+    <div class="container-xl px-3 px-xl-4">
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
-        
+
         <!-- Brand -->
-        <a href="#overview" class="d-flex align-items-center gap-3 text-decoration-none">
-          <div class="brand-avatar">
-            <i class="fas fa-graduation-cap"></i>
+        <a href="#top" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div class="brand-mark">
+            <img src="assets/img/foto_prestyan_square.png" alt="Prestyan Dwi Febrianto">
           </div>
           <div>
-            <div class="brand-title">MIPS Academic Suite</div>
-            <div class="brand-sub">PORTFOLIO BY PRESTIAN HANIF</div>
+            <div class="brand-title">Prestyan Dwi Febrianto</div>
+            <div class="brand-sub">Fullstack Web &amp; Systems Portfolio</div>
           </div>
         </a>
 
-        <!-- Navigation Tabs -->
-        <div class="suite-nav-pills" id="suiteTabs">
-          <a href="portfolio.html" class="nav-link active">
-            <i class="fas fa-layer-group"></i> <span>Overview &amp; Architecture</span>
-          </a>
-          <a href="index.html" class="nav-link">
-            <i class="fas fa-user-graduate"></i> <span>Data Santri</span>
-          </a>
-          <a href="dataguru.html" class="nav-link">
-            <i class="fas fa-chalkboard-teacher"></i> <span>Data Guru</span>
-          </a>
-          <a href="pmb.html" class="nav-link">
-            <i class="fas fa-file-signature"></i> <span>Portal PMB</span>
-          </a>
-          <a href="absendoktor.html" class="nav-link">
-            <i class="fas fa-clipboard-check"></i> <span>Absen Digital</span>
-          </a>
-          <a href="webinar/index.html" class="nav-link">
-            <i class="fas fa-video"></i> <span>Webinar KOWPI</span>
-          </a>
-          <a href="ebook/index.html" class="nav-link">
-            <i class="fas fa-book-open"></i> <span>Ebook KOWPI</span>
-          </a>
-          <a href="#career-kit" class="nav-link">
-            <i class="fas fa-briefcase"></i> <span>LinkedIn &amp; Glints Kit</span>
-          </a>
+        <!-- Section Nav Pills -->
+        <div class="nav-pill-group">
+          <a href="#projects" class="active"><i class="fas fa-th-large"></i> Proyek (15)</a>
+          <a href="#projects" onclick="applyFilter('live')"><i class="fas fa-bolt text-success"></i> Live Demo (6)</a>
+          <a href="#architecture"><i class="fas fa-sitemap"></i> Arsitektur</a>
+          <a href="#career-kit"><i class="fas fa-briefcase"></i> LinkedIn &amp; Glints Kit</a>
         </div>
 
-        <!-- Right Action Button -->
+        <!-- Right CTA -->
         <div class="d-flex align-items-center gap-2">
-          <a href="https://github.com/PrestianHanif" target="_blank" class="btn btn-sm btn-outline-light rounded-pill px-3 py-2 fw-semibold">
+          <a href="https://github.com/PrestianHanif" target="_blank" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 fw-semibold" style="font-size:0.78rem;">
             <i class="fab fa-github me-1"></i> GitHub
           </a>
-          <a href="#career-kit" class="btn btn-sm btn-primary rounded-pill px-3 py-2 fw-bold" style="background: linear-gradient(135deg, #0284c7, #0ea5e9); border:none;">
-            <i class="fas fa-id-badge me-1"></i> Profil Karir
+          <a href="cv.html" class="btn btn-sm btn-primary rounded-pill px-3 py-1 fw-bold" style="background: linear-gradient(135deg, #059669, #10b981); border:none; font-size:0.78rem;">
+            <i class="fas fa-file-alt me-1"></i> CV ATS
           </a>
         </div>
 
@@ -632,744 +832,953 @@
     </div>
   </nav>
 
-  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-  <main id="suiteTabContent">
+  <!-- ==================== HERO SECTION ==================== -->
+  <header class="hero-section" id="top">
+    <div class="container-xl px-3 px-xl-4">
+      <div class="row g-4 align-items-center">
 
-    <!-- ==================== OVERVIEW & PORTFOLIO SHOWCASE ==================== -->
-    <section id="pane-overview">
-      
-      <!-- Hero -->
-      <div class="hero-wrap">
-        <div class="container px-3 px-xl-4 text-center">
-          <div class="hero-badge">
-            <span class="status-dot"></span>
-            Enterprise Academic ERP &bull; Event Attendance Suite &bull; Digital Publications
+        <!-- Left Pitch -->
+        <div class="col-lg-7">
+          <div class="availability-pill">
+            <span class="pulse-dot"></span>
+            Open to Work &bull; Sleman, D.I. Yogyakarta &amp; Remote
           </div>
           <h1 class="hero-title">
-            Membangun Solusi Web Terintegrasi &amp;<br>
-            <span class="text-gradient">Ekosistem Edukasi, Presensi &amp; Publikasi Digital</span>
+            Merancang Sistem Web <span class="text-gradient">Siap Pakai</span> untuk Sekolah, Komunitas &amp; Yayasan
           </h1>
-          <p class="hero-desc mx-auto">
-            Portofolio 6 aplikasi web unggulan: Sistem Presensi &amp; Undangan Digital Sidang Promosi Doktor (PHP CodeIgniter 4), 3 modul Enterprise ERP Sekolah Terpadu (SIM Guru, Buku Induk Santri, PMB Online) berbasis PHP CI &amp; MySQL, serta 2 platform digital interaktif (Katalog Webinar &amp; Perpustakaan Ebook) berbasis Modern Web Technologies.
+          <p class="hero-lead">
+            Menggabungkan pengalaman operasional <strong>10+ tahun di bidang Administrasi, Dapodik &amp; Tata Kelola</strong> dengan kemampuan rekayasa <strong>Fullstack Web Development</strong> — menghadirkan <strong>15 sistem web production</strong> mulai dari ERP Akademik, e-Rapor CI4, Portal Donasi Xendit, hingga Presensi Digital Pen Tablet.
           </p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="#projects" class="btn-hero-primary">
+              <i class="fas fa-rocket"></i> Jelajahi 15 Proyek Terkategori
+            </a>
+            <a href="cv.html" class="btn-hero-secondary">
+              <i class="fas fa-file-pdf text-info"></i> Buka CV ATS (1 Halaman)
+            </a>
+          </div>
+        </div>
 
-          <!-- Quick Stats Row -->
-          <div class="row g-3 justify-content-center max-w-900 mx-auto mb-5">
-            <div class="col-6 col-md-3">
-              <div class="glass-card p-3 text-center">
-                <div class="fs-2 fw-bold text-info">6</div>
-                <div class="small text-muted fw-semibold">Proyek Web Live</div>
+        <!-- Right Executive Developer Card -->
+        <div class="col-lg-5">
+          <div class="exec-profile-card">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="exec-avatar-ring">
+                <img src="assets/img/foto_prestyan_square.png" alt="Foto Prestyan Dwi Febrianto">
+              </div>
+              <div>
+                <h2 class="h5 fw-bold text-white mb-1" style="font-family:var(--font-heading);">Prestyan Dwi Febrianto</h2>
+                <div class="small fw-semibold" style="color:var(--sky);">Administrative Specialist &amp; Fullstack Web Developer</div>
+                <div class="small text-muted mt-1"><i class="fas fa-graduation-cap me-1"></i> STMIK El Rahma Yogyakarta</div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
-              <div class="glass-card p-3 text-center">
-                <div class="fs-2 fw-bold text-success">360+</div>
-                <div class="small text-muted fw-semibold">Santri Terkelola</div>
+
+            <!-- Quick Links -->
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <a href="https://linkedin.com/in/prestyan-dwi-febrianto-6a5bb2406" target="_blank" class="social-chip"><i class="fab fa-linkedin text-info"></i> LinkedIn</a>
+              <a href="https://github.com/PrestianHanif" target="_blank" class="social-chip"><i class="fab fa-github"></i> GitHub</a>
+              <a href="https://wa.me/6287869000909" target="_blank" class="social-chip"><i class="fab fa-whatsapp text-success"></i> WhatsApp</a>
+              <a href="mailto:prestyandwi@gmail.com" class="social-chip"><i class="fas fa-envelope text-warning"></i> Email</a>
+            </div>
+
+            <!-- 4 KPI Stats -->
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="kpi-mini-box">
+                  <div class="kpi-val text-info">15</div>
+                  <div class="kpi-lbl">Sistem Web Production</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="kpi-mini-box">
+                  <div class="kpi-val text-success">6</div>
+                  <div class="kpi-lbl">Live Interactive Demo</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="kpi-mini-box">
+                  <div class="kpi-val text-warning">4</div>
+                  <div class="kpi-lbl">Kategori Institusional</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="kpi-mini-box">
+                  <div class="kpi-val" style="color:#c084fc;">360+</div>
+                  <div class="kpi-lbl">Santri &amp; 40+ Tendik Aktif</div>
+                </div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
-              <div class="glass-card p-3 text-center">
-                <div class="fs-2 fw-bold text-warning">40+</div>
-                <div class="small text-muted fw-semibold">Pendidik &amp; Tendik</div>
-              </div>
-            </div>
-            <div class="col-6 col-md-3">
-              <div class="glass-card p-3 text-center">
-                <div class="fs-2 fw-bold text-primary">100%</div>
-                <div class="small text-muted fw-semibold">Responsive &amp; Live</div>
-              </div>
-            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Core Tech Stack Strip -->
+      <div class="tech-strip mt-4">
+        <span class="tech-strip-label"><i class="fas fa-layer-group text-info me-1"></i> Tech Stack:</span>
+        <span class="stack-pill"><i class="fab fa-php text-primary"></i> PHP 8.x &amp; 7.4</span>
+        <span class="stack-pill"><i class="fas fa-fire text-danger"></i> CodeIgniter 4 &amp; 3</span>
+        <span class="stack-pill"><i class="fas fa-database text-info"></i> MySQL Relational</span>
+        <span class="stack-pill"><i class="fab fa-js text-warning"></i> JavaScript ES6+</span>
+        <span class="stack-pill"><i class="fas fa-wind text-info"></i> Tailwind &amp; Bootstrap 5</span>
+        <span class="stack-pill"><i class="fas fa-file-pdf text-danger"></i> DomPDF &amp; PhpSpreadsheet</span>
+        <span class="stack-pill"><i class="fas fa-pen-nib text-success"></i> HTML5 Canvas Signature</span>
+        <span class="stack-pill"><i class="fas fa-credit-card text-warning"></i> Xendit Webhook &amp; WA Gateway</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CATEGORIZED PROJECTS SHOWCASE ==================== -->
+  <section class="py-4" id="projects">
+    <div class="container-xl px-3 px-xl-4">
+
+      <!-- Interactive Category Filter & Search Toolbar -->
+      <div class="filter-toolbar">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div class="d-flex flex-wrap gap-2" id="categoryFilterBar">
+            <button class="cat-filter-btn active" data-filter="all" onclick="applyFilter('all')">
+              <i class="fas fa-border-all"></i> Semua <span class="count-badge">15</span>
+            </button>
+            <button class="cat-filter-btn" data-filter="sekolah" onclick="applyFilter('sekolah')">
+              <i class="fas fa-school"></i> Sekolah &amp; MIPS <span class="count-badge">6</span>
+            </button>
+            <button class="cat-filter-btn" data-filter="kowpi" onclick="applyFilter('kowpi')">
+              <i class="fas fa-landmark"></i> KOWPI &amp; EdTech <span class="count-badge">5</span>
+            </button>
+            <button class="cat-filter-btn" data-filter="yayasan" onclick="applyFilter('yayasan')">
+              <i class="fas fa-hand-holding-heart"></i> Yayasan &amp; Sosial <span class="count-badge">2</span>
+            </button>
+            <button class="cat-filter-btn" data-filter="event" onclick="applyFilter('event')">
+              <i class="fas fa-award"></i> Event &amp; Bisnis <span class="count-badge">2</span>
+            </button>
+            <button class="cat-filter-btn" data-filter="live" onclick="applyFilter('live')">
+              <i class="fas fa-bolt"></i> Hanya Live Demo <span class="count-badge">6</span>
+            </button>
+          </div>
+          <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="projectSearch" placeholder="Cari proyek atau tech (CI4, Xendit, Rapor...)" oninput="renderProjects()">
           </div>
         </div>
       </div>
 
-      <!-- The 5 Core Modules -->
-      <div class="container px-3 px-xl-4 pb-5">
-        
-        <!-- Section 1: Academic ERP Suite (MIPS) -->
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
-          <div>
-            <span class="badge bg-primary bg-opacity-20 text-info px-3 py-1 rounded-pill fw-bold text-uppercase small">Enterprise ERP Suite</span>
-            <h3 class="fw-bold text-white mt-2 mb-0"><i class="fas fa-school text-info me-2"></i> MIPS Integrated Academic Management Suite</h3>
-          </div>
-          <span class="text-muted small">3 Modul Terintegrasi &bull; PHP CodeIgniter 3 &bull; MySQL Relational DB</span>
-        </div>
+      <!-- Dynamic Categorized Container -->
+      <div id="projectsContainer"></div>
 
-        <div class="row g-4 mb-5">
-          
-          <!-- Module 1: SIM Tendik -->
-          <div class="col-lg-4">
-            <div class="glass-card module-card">
-              <div class="module-icon-box icon-blue">
-                <i class="fas fa-chalkboard-teacher"></i>
-              </div>
-              <h3 class="module-title">SIM Tendik &amp; Guru</h3>
-              <p class="module-desc">
-                Portal manajemen SDM pendidik dan staf non-tendik. Menyediakan bagan hierarki struktur organisasi interaktif, filter pegawai <em>onsite/stay</em>, serta arsip riwayat alumni guru.
-              </p>
-              <div class="d-flex flex-wrap gap-2 mb-4">
-                <span class="badge-tech"><i class="fab fa-php text-primary"></i> PHP CI3</span>
-                <span class="badge-tech"><i class="fas fa-database text-info"></i> MySQL</span>
-                <span class="badge-tech"><i class="fas fa-sitemap text-warning"></i> Org Hierarchy</span>
-              </div>
-              <a href="dataguru.html" class="btn btn-outline-info w-100 rounded-pill fw-bold"><i class="fas fa-external-link-alt me-1"></i> Buka Aplikasi Data Guru &rarr;</a>
-            </div>
-          </div>
-
-          <!-- Module 2: Data Santri -->
-          <div class="col-lg-4">
-            <div class="glass-card module-card">
-              <div class="module-icon-box icon-green">
-                <i class="fas fa-user-graduate"></i>
-              </div>
-              <h3 class="module-title">SIM Santri &amp; Buku Induk</h3>
-              <p class="module-desc">
-                Buku Induk Kesiswaan Digital yang mencatat seluruh rekam jejak santri reguler maupun pindahan, standardisasi penomoran NIS, monitoring pemutakhiran data, dan cetak lembar induk resmi.
-              </p>
-              <div class="d-flex flex-wrap gap-2 mb-4">
-                <span class="badge-tech"><i class="fab fa-php text-primary"></i> PHP CI3</span>
-                <span class="badge-tech"><i class="fas fa-table text-success"></i> DataTables</span>
-                <span class="badge-tech"><i class="fas fa-file-pdf text-danger"></i> PDF Export</span>
-              </div>
-              <a href="index.html" class="btn btn-outline-success w-100 rounded-pill fw-bold"><i class="fas fa-external-link-alt me-1"></i> Buka Aplikasi Data Santri &rarr;</a>
-            </div>
-          </div>
-
-          <!-- Module 3: Portal PMB -->
-          <div class="col-lg-4">
-            <div class="glass-card module-card">
-              <div class="module-icon-box icon-amber">
-                <i class="fas fa-file-signature"></i>
-              </div>
-              <h3 class="module-title">Portal PMB Terpadu</h3>
-              <p class="module-desc">
-                Sistem pendaftaran online dengan formulir pintar berbasis <em>conditional logic</em> (Santri Baru vs Santri Pindahan), kalkulasi paket uang masuk, dan pengecekan pengumuman hasil seleksi instan.
-              </p>
-              <div class="d-flex flex-wrap gap-2 mb-4">
-                <span class="badge-tech"><i class="fab fa-php text-primary"></i> PHP CI3</span>
-                <span class="badge-tech"><i class="fas fa-code-branch text-warning"></i> Dynamic Branching</span>
-                <span class="badge-tech"><i class="fas fa-bell text-info"></i> Hasil PMB</span>
-              </div>
-              <a href="pmb.html" class="btn btn-outline-warning w-100 rounded-pill fw-bold"><i class="fas fa-external-link-alt me-1"></i> Buka Aplikasi Portal PMB &rarr;</a>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Section 2: KOWPI Digital Publication Suite -->
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 pt-3 border-top border-secondary border-opacity-25">
-          <div>
-            <span class="badge px-3 py-1 rounded-pill fw-bold text-uppercase small" style="background: rgba(168,85,247,0.2); color: #c084fc;">Digital Media &amp; Publications</span>
-            <h3 class="fw-bold text-white mt-2 mb-0"><i class="fas fa-laptop-code text-purple me-2" style="color: #c084fc;"></i> KOWPI Digital Publications &amp; EdTech Portals</h3>
-          </div>
-          <span class="text-muted small">2 Platform Interaktif &bull; Modern Vanilla CSS &bull; Dynamic JS Filter Engine</span>
-        </div>
-
-        <div class="row g-4 mb-5">
-          
-          <!-- Module 4: Webinar Catalog -->
-          <div class="col-lg-6">
-            <div class="glass-card module-card">
-              <div class="module-icon-box icon-purple">
-                <i class="fas fa-video"></i>
-              </div>
-              <h3 class="module-title">Katalog Webinar Series KOWPI</h3>
-              <p class="module-desc">
-                Platform penjelajah program webinar berseri dengan interaktivitas tinggi. Dilengkapi sistem filter kategori instan berbasis JavaScript (Semua, Akan Datang, Selesai), modal informasi pemateri, jadwal event terperinci, dan direct registration form.
-              </p>
-              <div class="d-flex flex-wrap gap-2 mb-4">
-                <span class="badge-tech"><i class="fab fa-js text-warning"></i> Filter Engine</span>
-                <span class="badge-tech"><i class="fas fa-calendar-check text-info"></i> Event Scheduler</span>
-                <span class="badge-tech"><i class="fas fa-layer-group text-primary"></i> Modular Cards</span>
-                <span class="badge-tech"><i class="fas fa-mobile-alt text-success"></i> Fully Responsive</span>
-              </div>
-              <a href="webinar/index.html" class="btn btn-outline-purple w-100 rounded-pill fw-bold"><i class="fas fa-external-link-alt me-1"></i> Buka Katalog Webinar KOWPI &rarr;</a>
-            </div>
-          </div>
-
-          <!-- Module 5: Ebook Catalog -->
-          <div class="col-lg-6">
-            <div class="glass-card module-card">
-              <div class="module-icon-box icon-cyan">
-                <i class="fas fa-book-open"></i>
-              </div>
-              <h3 class="module-title">Katalog Ebook Library KOWPI</h3>
-              <p class="module-desc">
-                Perpustakaan buku digital modern dengan tampilan visual kaya dan ergonomis. Mengintegrasikan pencarian buku instan, klasifikasi genre/kategori, kartu buku interaktif dengan rating pembaca, sinopsis lengkap, serta gateway pengunduhan materi.
-              </p>
-              <div class="d-flex flex-wrap gap-2 mb-4">
-                <span class="badge-tech"><i class="fas fa-search text-warning"></i> Dynamic Search</span>
-                <span class="badge-tech"><i class="fas fa-book-reader text-success"></i> Digital Library</span>
-                <span class="badge-tech"><i class="fab fa-css3-alt text-info"></i> Modern CSS Grid</span>
-                <span class="badge-tech"><i class="fas fa-download text-primary"></i> Download Gateway</span>
-              </div>
-              <a href="ebook/index.html" class="btn btn-outline-cyan w-100 rounded-pill fw-bold"><i class="fas fa-external-link-alt me-1"></i> Buka Katalog Ebook KOWPI &rarr;</a>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Section 3: Academic Event & Digital Attendance System -->
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 pt-3 border-top border-secondary border-opacity-25">
-          <div>
-            <span class="badge px-3 py-1 rounded-pill fw-bold text-uppercase small" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">Enterprise Event Operations &bull; PHP 8.x MVC</span>
-            <h3 class="fw-bold text-white mt-2 mb-0"><i class="fas fa-clipboard-check text-success me-2"></i> Sistem Presensi &amp; Undangan Digital Sidang Promosi Doktor</h3>
-          </div>
-          <span class="text-muted small">Live Onsite Deployment &bull; PHP CodeIgniter 4 &bull; MySQL &bull; HTML5 Canvas Signature</span>
-        </div>
-
-        <div class="row g-4 mb-5">
-          <div class="col-12">
-            <div class="glass-card module-card p-4 p-lg-5" style="border: 1px solid rgba(16, 185, 129, 0.35); background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(6, 78, 59, 0.2) 100%);">
-              <div class="row g-4 align-items-center">
-                <div class="col-lg-7">
-                  <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="module-icon-box icon-green mb-0">
-                      <i class="fas fa-pen-nib"></i>
-                    </div>
-                    <div>
-                      <span class="badge bg-success bg-opacity-25 text-success rounded-pill px-3 py-1 fw-bold text-uppercase small">Modern PHP CI4 &bull; Onsite Hardware Integration</span>
-                      <h4 class="fw-bold text-white mb-0 mt-1">Meja Presensi Digital &amp; Portal Undangan Sidang Doktor</h4>
-                    </div>
-                  </div>
-                  <p class="text-muted mb-3" style="line-height: 1.75; font-size: 0.95rem;">
-                    Sistem operasional presensi digital dan buku tamu resmi yang dirancang khusus untuk penyelenggaraan <strong>Sidang Terbuka Promosi Doktor</strong>. Menggabungkan portal undangan personal dengan sistem meja presensi onsite berkecepatan tinggi: pencarian instan tamu (nama/instansi/kode tamu/WhatsApp), penandatanganan digital langsung via <strong>Pen Tablet / Touchscreen Canvas</strong> (disimpan sebagai tanda tangan base64 terenkripsi), monitor kehadiran <strong>Live Attendance Board TV</strong> dengan auto-polling real-time tanpa reload, serta ekspor otomatis Berita Acara Presensi Resmi ke format <strong>PDF &amp; Excel</strong>.
-                  </p>
-                  <div class="d-flex flex-wrap gap-2 mb-4">
-                    <span class="badge-tech"><i class="fab fa-php text-primary"></i> PHP CodeIgniter 4 (PHP 8.x)</span>
-                    <span class="badge-tech"><i class="fas fa-database text-info"></i> MySQL Relational</span>
-                    <span class="badge-tech"><i class="fas fa-signature text-success"></i> HTML5 Canvas Signature</span>
-                    <span class="badge-tech"><i class="fas fa-tv text-warning"></i> Real-time Live Board API</span>
-                    <span class="badge-tech"><i class="fas fa-file-excel text-success"></i> Excel Import &amp; Export</span>
-                    <span class="badge-tech"><i class="fas fa-file-pdf text-danger"></i> Official Minutes PDF</span>
-                  </div>
-                  <div class="d-flex flex-wrap gap-3">
-                    <a href="absendoktor.html" class="btn btn-success rounded-pill px-4 py-2 fw-bold shadow-sm" style="background: linear-gradient(135deg, #059669, #10b981); border:none;"><i class="fas fa-external-link-alt me-2"></i> Buka Aplikasi Absen Digital (Live Demo) &rarr;</a>
-                    <span class="text-muted small d-flex align-items-center"><i class="fas fa-server text-info me-2"></i> Localhost / XAMPP: <code>app-undangan-doktor</code></span>
-                  </div>
-                </div>
-                <div class="col-lg-5">
-                  <div class="p-3 rounded-4 bg-dark bg-opacity-75 border border-success border-opacity-30">
-                    <div class="text-success small fw-bold text-uppercase mb-2"><i class="fas fa-star me-1"></i> Fitur Kunci Arsitektur:</div>
-                    <ul class="list-unstyled mb-0 small text-light" style="line-height: 1.8;">
-                      <li><i class="fas fa-search text-info me-2"></i> <strong>Instant Guest Search:</strong> Pencarian cepat tamu undangan dalam hitungan milidetik.</li>
-                      <li><i class="fas fa-pen-fancy text-success me-2"></i> <strong>Digital Pen Tablet Canvas:</strong> Tanda tangan digital asli tamu di meja registrasi.</li>
-                      <li><i class="fas fa-tv text-warning me-2"></i> <strong>TV / Projector Live Board:</strong> Daftar kehadiran bergulir otomatis secara real-time.</li>
-                      <li><i class="fas fa-user-check text-primary me-2"></i> <strong>Tamu Terundang &amp; Tamu Umum:</strong> Kategorisasi VIP/VVIP dan ucapan doa digital.</li>
-                      <li><i class="fas fa-file-export text-danger me-2"></i> <strong>Export Berita Acara:</strong> Rekapitulasi presensi otomatis ke PDF &amp; Spreadsheet.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Integrated Architecture Diagram -->
-        <div class="glass-card p-4 p-lg-5">
-          <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
-            <div>
-              <h4 class="fw-bold mb-1"><i class="fas fa-project-diagram text-info me-2"></i> Arsitektur Ekosistem Web Terpadu</h4>
-              <p class="text-muted small mb-0">Alur arsitektur fullstack: Sistem Informasi Akademik Sekolah, Presensi Sidang Doktor &amp; Platform Publikasi Digital.</p>
-            </div>
-            <span class="badge bg-primary bg-opacity-25 text-info px-3 py-2 rounded-pill fw-semibold">
-              <i class="fas fa-shield-alt me-1"></i> Fullstack Architecture
-            </span>
-          </div>
-
-          <div class="arch-box text-light">
-            <div class="row align-items-center g-3 text-center">
-              <div class="col-md-4">
-                <div class="p-3 rounded-4 bg-dark border border-warning border-opacity-50 h-100">
-                  <i class="fas fa-file-signature text-warning fs-3 mb-2"></i>
-                  <div class="fw-bold">1. Portal PMB Online</div>
-                  <div class="small text-muted mt-1">Conditional Logic Pendaftaran &bull; Seleksi &bull; Infaq Calculator</div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="p-3 rounded-4 bg-dark border border-success border-opacity-50 h-100">
-                  <i class="fas fa-user-graduate text-success fs-3 mb-2"></i>
-                  <div class="fw-bold">2. SIM Santri &amp; Buku Induk</div>
-                  <div class="small text-muted mt-1">NIS Generator &bull; Rekap Rombel &bull; Histori Mutasi &bull; PDF Export</div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="p-3 rounded-4 bg-dark border border-info border-opacity-50 h-100">
-                  <i class="fas fa-chalkboard-teacher text-info fs-3 mb-2"></i>
-                  <div class="fw-bold">3. SIM Tendik &amp; Guru</div>
-                  <div class="small text-muted mt-1">Staf Direktori &bull; Filter Onsite/Stay &bull; Bagan Organisasi</div>
-                </div>
-              </div>
-              <div class="col-md-4 mt-3">
-                <div class="p-3 rounded-4 bg-dark border border-opacity-50 h-100" style="border-color: rgba(168, 85, 247, 0.4) !important;">
-                  <i class="fas fa-video fs-3 mb-2" style="color: #c084fc;"></i>
-                  <div class="fw-bold" style="color: #c084fc;">4. Platform Webinar (KOWPI)</div>
-                  <div class="small text-muted mt-1">Client-Side Filtering &bull; Event Categorization &bull; Registration Gateway</div>
-                </div>
-              </div>
-              <div class="col-md-4 mt-3">
-                <div class="p-3 rounded-4 bg-dark border border-opacity-50 h-100" style="border-color: rgba(6, 182, 212, 0.4) !important;">
-                  <i class="fas fa-book-open fs-3 mb-2" style="color: #22d3ee;"></i>
-                  <div class="fw-bold" style="color: #22d3ee;">5. Perpustakaan Ebook (KOWPI)</div>
-                  <div class="small text-muted mt-1">Interactive Book Catalog &bull; Genre Filtering &bull; Reader Reviews</div>
-                </div>
-              </div>
-              <div class="col-md-4 mt-3">
-                <div class="p-3 rounded-4 bg-dark border border-opacity-50 h-100" style="border-color: rgba(16, 185, 129, 0.4) !important;">
-                  <i class="fas fa-pen-nib fs-3 mb-2" style="color: #34d399;"></i>
-                  <div class="fw-bold" style="color: #34d399;">6. Presensi Sidang Doktor</div>
-                  <div class="small text-muted mt-1">PHP CI4 &bull; Pen Tablet Signature &bull; Live TV Board &bull; PDF/Excel</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
+      <!-- Empty State -->
+      <div id="emptyProjectsState" class="text-center py-5 d-none">
+        <i class="fas fa-search fs-1 text-muted mb-3"></i>
+        <h5 class="text-white fw-bold">Proyek tidak ditemukan</h5>
+        <p class="text-muted small">Coba kata kunci lain atau klik tombol <strong>Semua</strong> untuk menampilkan seluruh 15 proyek.</p>
       </div>
-    </section>
 
-    <!-- ==================== LINKEDIN & GLINTS CAREER KIT ==================== -->
-    <section class="py-5" id="career-kit" style="padding-bottom: 120px !important;">
-      <div class="container px-3 px-xl-4 max-w-1000">
-        
-        <div class="text-center mb-5">
-          <span class="badge px-3 py-2 rounded-pill fw-bold mb-3" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.85rem;">
-            <i class="fas fa-check-double me-1"></i> Ready-to-Use Copywriting Kit
+    </div>
+  </section>
+
+  <!-- ==================== INTEGRATED ARCHITECTURE BLUEPRINT ==================== -->
+  <section class="py-5" id="architecture">
+    <div class="container-xl px-3 px-xl-4">
+      <div class="glass-panel">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+          <div>
+            <span class="cat-kicker kicker-sekolah mb-2"><i class="fas fa-diagram-project"></i> System Architecture</span>
+            <h2 class="h4 fw-bold text-white mb-1" style="font-family:var(--font-heading);">Arsitektur Ekosistem Terintegrasi</h2>
+            <p class="text-muted small mb-0">Bukan sekadar proyek terpisah — seluruh aplikasi dibangun dengan pola integrasi database, otomasi dokumen, dan webhook modern.</p>
+          </div>
+          <span class="badge px-3 py-2 rounded-pill" style="background:rgba(56,189,248,0.12); color:#38bdf8; border:1px solid rgba(56,189,248,0.28);">
+            <i class="fas fa-shield-alt me-1"></i> Production-Proven Patterns
           </span>
-          <h2 class="fw-bold text-white display-6">
-            Optimasi Profil LinkedIn &amp; Glints
-          </h2>
-          <p class="max-w-600 mx-auto" style="color: #94a3b8; font-size: 0.95rem;">
-            Salin teks profesional di bawah ini langsung ke profil Anda untuk menonjolkan portofolio Fullstack Web Developer yang mencakup sistem ERP sekolah serta katalog publikasi digital interaktif.
-          </p>
         </div>
 
-        <div class="row g-4">
-          
-          <!-- Box 1: LinkedIn Headline & About -->
-          <div class="col-lg-6">
-            <div class="glass-card p-4 h-100">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <h5 class="fw-bold text-white mb-0"><i class="fab fa-linkedin text-info me-2"></i> LinkedIn Headline</h5>
-                <button class="btn-copy-kit" onclick="copyText('copy-headline')">
-                  <i class="fas fa-copy"></i> Salin
-                </button>
-              </div>
-              <div class="p-3 rounded-3 bg-dark border border-secondary border-opacity-50 text-light small font-monospace mb-4" id="copy-headline" style="white-space: pre-wrap;">
-Fullstack Web Developer | PHP (CodeIgniter), MySQL, JavaScript | Educational ERP &amp; Interactive Web Portals
-              </div>
-
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <h5 class="fw-bold text-white mb-0"><i class="fas fa-user-edit text-success me-2"></i> Ringkasan Diri (About Section)</h5>
-                <button class="btn-copy-kit" onclick="copyText('copy-about')">
-                  <i class="fas fa-copy"></i> Salin
-                </button>
-              </div>
-              <div class="p-3 rounded-3 bg-dark border border-secondary border-opacity-50 text-light small" id="copy-about" style="white-space: pre-wrap; max-height: 280px; overflow-y: auto;">
-Saya adalah Fullstack Web Developer yang berfokus pada pengembangan sistem manajemen berbasis web dan platform publikasi digital yang efisien, terukur, serta berorientasi pada pemecahan masalah nyata.
-
-Portofolio Proyek Unggulan (Live Demo):
-1. MIPS Academic ERP Suite (Sistem Informasi Sekolah Terpadu):
-- SIM Tendik &amp; Guru: Manajemen SDM pendidik, filter pegawai onsite/stay, dan bagan struktur organisasi interaktif.
-- SIM Santri &amp; Buku Induk Digital: Digitalisasi rekam jejak santri, validasi nomor induk (NIS) otomatis, pencarian multi-kriteria 360+ santri, serta cetak lembar induk resmi.
-- Portal PMB Online: Formulir pendaftaran cerdas berbasis conditional logic (Santri Baru vs Santri Pindahan) dengan integrasi pengumuman hasil seleksi instan.
-
-2. Sistem Presensi &amp; Undangan Digital Sidang Promosi Doktor (PHP CI4):
-- Meja Presensi Onsite: Instant guest search, integrasi tanda tangan digital canvas (pen tablet / touchscreen), live attendance TV board dengan auto-polling, dan ekspor berita acara presensi ke PDF/Excel.
-
-3. KOWPI Digital Publication &amp; Event Suite:
-- Katalog Webinar Series: Platform interaktif penjelajah webinar berseri dengan instant client-side category filtering dan modular event cards.
-- Perpustakaan Ebook Digital: Katalog buku elektronik modern dengan grid responsif, filter genre/kategori, dan gateway download interaktif.
-
-Tech Stack Utama:
-- Backend: PHP 8.x &amp; 7.4 (CodeIgniter 4 &amp; 3 MVC Architecture), RESTful APIs
-- Frontend: JavaScript (ES6+), Vanilla CSS, Bootstrap 5, jQuery, DataTables, HTML5 Canvas, HTML5/CSS3
-- Database: MySQL (Relational Schema Design, Indexing, Query Optimization)
-- Workflow: Git, GitHub Pages, AI-Augmented Software Engineering
-
-Live Portfolio Showcase: https://prestianhanif.github.io/portfolio/portfolio.html
-Terbuka untuk peluang karir Fullstack / Backend / Frontend Developer.
-              </div>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3">
+            <div class="arch-pillar" style="border-top: 2px solid #38bdf8;">
+              <div class="arch-pillar-title text-info"><i class="fas fa-school me-1"></i> 1. Sekolah (Single Source of Truth)</div>
+              <ul>
+                <li><strong>PMB Online</strong> &rarr; Migrasi ke <strong>SIM Santri</strong></li>
+                <li><strong>SIM Santri + SIM Guru</strong> sinkron otomatis ke <strong>e-Rapor CI4</strong></li>
+                <li>Autentikasi terpusat berbasis NIP guru</li>
+                <li>Cetak Buku Induk &amp; Rapor DomPDF + Excel</li>
+              </ul>
             </div>
           </div>
-
-          <!-- Box 2: Glints Project Cards (ERP + Digital Media + CI4 Attendance) -->
-          <div class="col-lg-6">
-            <div class="glass-card p-4 h-100">
-              
-              <!-- Glints Project 1: MIPS ERP -->
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h5 class="fw-bold text-white mb-0"><i class="fas fa-briefcase text-warning me-2"></i> Glints Proyek 1: MIPS ERP Suite</h5>
-                <button class="btn-copy-kit" onclick="copyText('copy-glints-proj1')">
-                  <i class="fas fa-copy"></i> Salin
-                </button>
-              </div>
-              <div class="p-3 rounded-3 bg-dark border border-secondary border-opacity-50 text-light small mb-4" id="copy-glints-proj1" style="white-space: pre-wrap; max-height: 180px; overflow-y: auto;">
-Judul Proyek: MIPS Integrated Academic Management ERP Suite
-Peran: Fullstack Web Developer
-Tautan Demo: https://prestianhanif.github.io/portfolio
-Repositori GitHub: https://github.com/PrestianHanif
-
-Deskripsi Proyek:
-Merancang dan mengimplementasikan sistem informasi akademik terpadu berbasis web yang mendigitalisasi operasional harian institusi pendidikan MIPS:
-- Membangun portal penerimaan murid baru (PMB) online dengan logika formulir dinamis (Conditional Logic) yang membedakan alur santri baru dan santri pindahan secara otomatis.
-- Mengembangkan modul digitalisasi Buku Induk Santri dengan pencarian cepat multi-kriteria untuk lebih dari 360 santri dan otomasi pembuatan NIS.
-- Membuat modul SIM Tendik untuk pengelolaan direktori 40+ staf pendidik dengan sistem hak akses bertingkat (RBAC) serta visualisasi bagan struktur kepegawaian.
-
-Teknologi yang Digunakan:
-PHP (CodeIgniter), MySQL, JavaScript, Bootstrap, DataTables, FPDF, Git.
-              </div>
-
-              <!-- Glints Project 2: KOWPI Digital Media -->
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h5 class="fw-bold text-white mb-0"><i class="fas fa-laptop-code text-purple me-2" style="color: #c084fc;"></i> Glints Proyek 2: KOWPI Portals</h5>
-                <button class="btn-copy-kit" onclick="copyText('copy-glints-proj2')">
-                  <i class="fas fa-copy"></i> Salin
-                </button>
-              </div>
-              <div class="p-3 rounded-3 bg-dark border border-secondary border-opacity-50 text-light small mb-4" id="copy-glints-proj2" style="white-space: pre-wrap; max-height: 180px; overflow-y: auto;">
-Judul Proyek: KOWPI Digital Publication &amp; Webinar Catalog Platform
-Peran: Frontend &amp; Web Developer
-Tautan Demo: https://prestianhanif.github.io/portfolio/webinar/
-Repositori GitHub: https://github.com/PrestianHanif
-
-Deskripsi Proyek:
-Membangun platform portal publikasi dan edukasi digital interaktif untuk ekosistem KOWPI:
-- Mengembangkan platform Katalog Webinar KOWPI dengan dynamic filtering berbasis JavaScript murni untuk navigasi jadwal webinar aktif, arsip rekaman, dan registrasi peserta instan.
-- Membangun Perpustakaan Ebook Digital KOWPI dengan desain card responsif modern, integrasi pencarian cepat, filter genre/kategori, dan download gateway.
-- Memastikan performa 100% responsif di seluruh perangkat mobile &amp; desktop dengan semantic HTML5 dan Vanilla CSS murni tanpa bloat dependensi.
-
-Teknologi yang Digunakan:
-HTML5, Modern Vanilla CSS, JavaScript (ES6+), DOM Manipulation, Lucide Icons, Git.
-              </div>
-
-              <!-- Glints Project 3: Doktor Attendance CI4 -->
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h5 class="fw-bold text-white mb-0"><i class="fas fa-pen-nib text-success me-2"></i> Glints Proyek 3: Presensi Sidang Doktor (CI4)</h5>
-                <button class="btn-copy-kit" onclick="copyText('copy-glints-proj3')">
-                  <i class="fas fa-copy"></i> Salin
-                </button>
-              </div>
-              <div class="p-3 rounded-3 bg-dark border border-secondary border-opacity-50 text-light small" id="copy-glints-proj3" style="white-space: pre-wrap; max-height: 180px; overflow-y: auto;">
-Judul Proyek: Sistem Presensi &amp; Undangan Digital Sidang Promosi Doktor
-Peran: Fullstack Web Developer
-Repositori GitHub: https://github.com/PrestianHanif
-
-Deskripsi Proyek:
-Mengembangkan sistem operasional presensi digital dan buku tamu resmi untuk Sidang Terbuka Promosi Doktor:
-- Membangun antarmuka meja presensi berkecepatan tinggi dengan pencarian instan tamu (nama, instansi, kode undangan, nomor WhatsApp).
-- Mengintegrasikan pen tablet / touchscreen canvas digital signature untuk penandatanganan kehadiran langsung tamu undangan.
-- Mengembangkan endpoint API polling real-time untuk tampilan Live Attendance Board pada layar TV/proyektor aula sidang.
-- Mengimplementasikan ekspor otomatis data kehadiran dan berita acara resmi ke format PDF dan spreadsheet Excel.
-
-Teknologi yang Digunakan:
-PHP 8.x (CodeIgniter 4 MVC), MySQL, HTML5 Canvas API (Base64 Signature), Bootstrap, REST/Polling API, Git.
-              </div>
-
+          <div class="col-md-6 col-lg-3">
+            <div class="arch-pillar" style="border-top: 2px solid #c084fc;">
+              <div class="arch-pillar-title" style="color:#c084fc;"><i class="fas fa-landmark me-1"></i> 2. KOWPI Multi-Portal</div>
+              <ul>
+                <li><strong>LMS Kelas Online</strong> multi-subdomain dinamis</li>
+                <li><strong>Notula Rapat CI4</strong> dengan tanda tangan stylus/touch</li>
+                <li>Lead capture Ebook &amp; Webinar (auto-email &amp; WA)</li>
+                <li>Client-side filter super cepat di Katalog</li>
+              </ul>
             </div>
           </div>
-
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== MODAL PREVIEW BUKU INDUK ==================== -->
-  <div class="modal fade" id="modalBukuInduk" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content modal-content-dark">
-        <div class="modal-header-dark d-flex align-items-center justify-content-between">
-          <div class="d-flex align-items-center gap-2">
-            <i class="fas fa-book-open text-info fs-5"></i>
-            <h5 class="modal-title fw-bold text-white mb-0">Lembar Buku Induk Santri Digital</h5>
-          </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-4">
-          <div class="p-3 rounded-3 bg-dark border border-secondary border-opacity-50 mb-3">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <span class="text-muted small">Nama Lengkap Santri:</span>
-                <div class="fw-bold text-white fs-6" id="biNama">Muhammad Zayyan Al-Farisi</div>
-              </div>
-              <div class="col-md-6">
-                <span class="text-muted small">Nomor Induk Santri (NIS):</span>
-                <div class="fw-bold text-info font-monospace fs-6" id="biNis">2024.A.0142</div>
-              </div>
-              <div class="col-md-6">
-                <span class="text-muted small">Program &amp; Rombel:</span>
-                <div class="text-white" id="biProgram">Paket A (Kelas 2B)</div>
-              </div>
-              <div class="col-md-6">
-                <span class="text-muted small">Jalur Masuk:</span>
-                <div class="text-success" id="biJalur">Reguler</div>
-              </div>
-              <div class="col-12">
-                <span class="text-muted small">Wali Santri &amp; Kontak:</span>
-                <div class="text-white" id="biWali">Bpk. Hendro &bull; 0812-xxxx-7890</div>
-              </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="arch-pillar" style="border-top: 2px solid #34d399;">
+              <div class="arch-pillar-title text-success"><i class="fas fa-hand-holding-heart me-1"></i> 3. Yayasan &amp; Otomasi</div>
+              <ul>
+                <li>Integrasi <strong>Xendit Payment Webhook</strong> real-time</li>
+                <li>Notifikasi pendaftaran <strong>WhatsApp Gateway</strong></li>
+                <li>Multi-role portal (Admin, Koordinator, Pengajar)</li>
+                <li>UI/UX ramah lansia (aksesibilitas tinggi)</li>
+              </ul>
             </div>
           </div>
-          <div class="alert alert-secondary py-2 small mb-0">
-            <i class="fas fa-check-circle text-success me-1"></i> Terverifikasi terhubung dengan basis data <code>datasantri_db</code>.
+          <div class="col-md-6 col-lg-3">
+            <div class="arch-pillar" style="border-top: 2px solid #fbbf24;">
+              <div class="arch-pillar-title text-warning"><i class="fas fa-award me-1"></i> 4. Event &amp; Bisnis Onsite</div>
+              <ul>
+                <li><strong>HTML5 Canvas Signature</strong> (Base64 PNG)</li>
+                <li><strong>Live Board TV</strong> dengan AJAX auto-polling</li>
+                <li>Ekspor Berita Acara resmi PDF &amp; Spreadsheet</li>
+                <li>POS Kasir multi-gudang &amp; barcode printer</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- ==================== LINKEDIN & GLINTS CAREER KIT ==================== -->
+  <section class="py-5" id="career-kit">
+    <div class="container-xl px-3 px-xl-4">
+      <div class="text-center mb-4">
+        <span class="cat-kicker kicker-yayasan mb-2"><i class="fas fa-check-double"></i> Ready-to-Use Copywriting Kit</span>
+        <h2 class="h3 fw-bold text-white" style="font-family:var(--font-heading);">Optimasi Profil LinkedIn &amp; Glints (Tersinkronisasi)</h2>
+        <p class="text-muted small mx-auto" style="max-width:640px;">
+          Teks profesional siap salin untuk memperbarui profil LinkedIn &amp; Glints Anda sesuai 15 proyek terbaru di seluruh 4 kategori.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Column 1: Headline & About -->
+        <div class="col-lg-6">
+          <div class="glass-panel h-100 p-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="fw-bold text-white h6 mb-0"><i class="fab fa-linkedin text-info me-2"></i> LinkedIn / Glints Headline</h5>
+              <button class="btn-copy-kit" onclick="copyText('copy-headline')"><i class="fas fa-copy"></i> Salin</button>
+            </div>
+            <div class="kit-box font-monospace mb-4" id="copy-headline">Administrative &amp; Operations Specialist | Operator Dapodik | Fullstack Web Developer (PHP CodeIgniter 4 &amp; 3, MySQL, Modern JS)</div>
+
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="fw-bold text-white h6 mb-0"><i class="fas fa-user-edit text-success me-2"></i> Ringkasan Diri (About Me — LinkedIn &amp; Glints)</h5>
+              <button class="btn-copy-kit" onclick="copyText('copy-about')"><i class="fas fa-copy"></i> Salin</button>
+            </div>
+            <div class="kit-box" id="copy-about" style="max-height:360px;">Profesional Administrasi, Manajemen Operasional, dan Fullstack Web Developer dengan latar belakang Manajemen Informatika (STMIK El Rahma Yogyakarta) serta pengalaman 10+ tahun di sektor pendidikan dan industri komersial. Berfokus mentransformasi proses kerja manual menjadi ekosistem aplikasi web terintegrasi yang cepat, akurat, dan paperless.
+
+Portofolio 15 Sistem Web Production (4 Kategori):
+1. Ekosistem Akademik &amp; Sekolah (PKBM MIPS):
+• e-Rapor Digital Terpadu (CodeIgniter 4, DomPDF, PhpSpreadsheet) untuk TAUD &amp; Paket A/B/C dengan sinkronisasi master DB santri &amp; guru.
+• SIM Santri &amp; Buku Induk Digital (360+ santri, monitoring alumni), SIM Tendik (40+ staf), Portal PMB Online, Portal Layanan Persuratan, dan TV Pengumuman Digital.
+
+2. Ekosistem Komunitas &amp; EdTech (KOWPI.id):
+• Sistem Notula &amp; Presensi Rapat Digital (CI4 + tanda tangan stylus/touch), LMS Kelas Online &amp; Afiliasi multi-subdomain, Katalog Webinar &amp; Ebook, serta Landing Page Lead Generation.
+
+3. Platform Yayasan &amp; Program Sosial:
+• Platform Lansia Mengaji (CI4, multi-role portal, crowdfunding donasi otomatis via Xendit Webhook) dan Sistem Pendaftaran Pesantren Lansia terintegrasi WhatsApp Gateway.
+
+4. Event Akademik Resmi &amp; Sistem Bisnis:
+• Sistem Presensi &amp; Undangan Digital Sidang Promosi Doktor (CI4, Pen Tablet Canvas Signature, Live Board TV, PDF/Excel) serta Aplikasi POS Kasir Multi-Gudang.
+
+Live Portfolio: https://prestianhanif.github.io/portfolio/portfolio.html
+CV ATS Interaktif: https://prestianhanif.github.io/portfolio/cv.html</div>
+          </div>
+        </div>
+
+        <!-- Column 2: Categorized Glints Project Cards -->
+        <div class="col-lg-6">
+          <div class="glass-panel h-100 p-4">
+
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="fw-bold text-white h6 mb-0"><i class="fas fa-school text-info me-2"></i> Proyek 1 (Sekolah): MIPS Academic ERP &amp; e-Rapor CI4</h5>
+              <button class="btn-copy-kit" onclick="copyText('copy-p1')"><i class="fas fa-copy"></i> Salin</button>
+            </div>
+            <div class="kit-box mb-3" id="copy-p1" style="max-height:130px;">Judul: MIPS Integrated Academic ERP Suite &amp; e-Rapor Digital (CI4)
+Peran: Fullstack Web Developer &amp; Operator Dapodik
+URL Demo: https://prestianhanif.github.io/portfolio/portfolio.html
+Deskripsi: Membangun 6 aplikasi web terintegrasi untuk operasional sekolah MIPS: e-Rapor Digital (TAUD &amp; Paket A/B/C berbasis CodeIgniter 4, DomPDF &amp; PhpSpreadsheet), SIM Santri Buku Induk &amp; Monitoring Alumni (360+ santri), SIM Tendik (40+ SDM), Portal PMB Online conditional logic, Portal Permohonan Surat, serta Digital Signage TV Pengumuman.</div>
+
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="fw-bold text-white h6 mb-0"><i class="fas fa-landmark me-2" style="color:#c084fc;"></i> Proyek 2 (KOWPI): Notula Digital CI4, LMS &amp; Portal Publikasi</h5>
+              <button class="btn-copy-kit" onclick="copyText('copy-p2')"><i class="fas fa-copy"></i> Salin</button>
+            </div>
+            <div class="kit-box mb-3" id="copy-p2" style="max-height:130px;">Judul: KOWPI Digital Ecosystem (Notula Rapat CI4, LMS Kelas Online &amp; Katalog Publikasi)
+Peran: Fullstack Web Developer
+URL Demo: https://prestianhanif.github.io/portfolio/webinar/
+Deskripsi: Mengembangkan ekosistem digital untuk Komunitas Waris Planning Indonesia (KOWPI): Aplikasi Notula &amp; Daftar Hadir Rapat (CI4 + tanda tangan digital tablet), LMS Kelas Online &amp; Afiliasi multi-subdomain, Katalog Webinar &amp; Perpustakaan Ebook, serta Landing Page Lead Generation (Ebook Fikih Anak Yatim &amp; Webinar Wakaf Produktif).</div>
+
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="fw-bold text-white h6 mb-0"><i class="fas fa-hand-holding-heart text-success me-2"></i> Proyek 3 (Yayasan): Lansia Mengaji (Xendit) &amp; Pesantren Lansia</h5>
+              <button class="btn-copy-kit" onclick="copyText('copy-p3')"><i class="fas fa-copy"></i> Salin</button>
+            </div>
+            <div class="kit-box mb-3" id="copy-p3" style="max-height:130px;">Judul: Platform Lansia Mengaji &amp; Sistem Pendaftaran Pesantren Lansia
+Peran: Fullstack Web Developer
+URL Demo: https://prestianhanif.github.io/portfolio/portfolio.html
+Deskripsi: Membangun platform bimbingan Al-Qur'an daring ramah lansia (CodeIgniter 4, portal multi-role &amp; crowdfunding donasi terintegrasi Xendit Payment Webhook) serta Sistem Pendaftaran Pesantren Lansia (booking, pembayaran, &amp; notifikasi otomatis WhatsApp Gateway).</div>
+
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="fw-bold text-white h6 mb-0"><i class="fas fa-pen-nib text-warning me-2"></i> Proyek 4 (Event): Presensi Digital Sidang Promosi Doktor (CI4)</h5>
+              <button class="btn-copy-kit" onclick="copyText('copy-p4')"><i class="fas fa-copy"></i> Salin</button>
+            </div>
+            <div class="kit-box" id="copy-p4" style="max-height:130px;">Judul: Sistem Presensi &amp; Undangan Digital Sidang Promosi Doktor
+Peran: Fullstack Web Developer
+URL Demo: https://prestianhanif.github.io/portfolio/absendoktor.html
+Deskripsi: Sistem meja presensi onsite untuk 100+ tamu VVIP sidang promosi doktor berbasis CodeIgniter 4: pencarian cepat tamu, tanda tangan digital via Pen Tablet / Touchscreen Canvas HTML5 (base64), monitor Live Attendance Board TV auto-polling, dan ekspor Berita Acara resmi ke PDF &amp; Excel.</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
-  <footer class="py-4 text-center border-top border-secondary border-opacity-25 mt-5">
+  <footer class="py-4 text-center border-top border-secondary border-opacity-25 mt-4">
     <div class="container text-muted small">
-      &copy; 2026 <strong>Prestian Hanif</strong> &bull; MIPS Academic ERP Suite Showcase &bull; Built with AI-Augmented Workflow (Google Antigravity)
+      &copy; 2026 <strong>Prestyan Dwi Febrianto</strong> &bull; 15 Production Web Systems Portfolio &bull; Sleman, D.I. Yogyakarta
     </div>
   </footer>
 
-  <!-- Bootstrap 5 JS Bundle -->
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div class="modal fade" id="projectDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-content-dark">
+        <div class="modal-header-dark d-flex align-items-start justify-content-between gap-3">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-2" id="modalBadges"></div>
+            <h4 class="modal-title fw-bold text-white mb-0" id="modalTitle" style="font-family:var(--font-heading);"></h4>
+            <div class="small text-muted mt-1" id="modalClient"></div>
+          </div>
+          <button type="button" class="btn-close btn-close-white mt-1" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="text-secondary mb-4" id="modalDesc" style="font-size:0.92rem; line-height:1.7;"></p>
+
+          <div class="p-3 rounded-4 mb-4" style="background:rgba(6,10,19,0.7); border:1px solid var(--border-subtle);">
+            <div class="small fw-bold text-uppercase text-info mb-2" style="letter-spacing:0.6px;">
+              <i class="fas fa-star me-1"></i> Fitur Utama &amp; Arsitektur Teknis
+            </div>
+            <ul class="mb-0 ps-3 text-light" id="modalFeatures" style="font-size:0.86rem; line-height:1.75;"></ul>
+          </div>
+
+          <div class="mb-4">
+            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing:0.6px;">Tech Stack</div>
+            <div class="d-flex flex-wrap gap-2" id="modalTech"></div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top border-secondary border-opacity-25">
+            <span class="small text-muted font-monospace" id="modalCodebase"></span>
+            <div class="d-flex gap-2" id="modalCta"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    // Tab hash router support
-    window.addEventListener('DOMContentLoaded', () => {
-      const hash = window.location.hash;
-      if (hash) {
-        const triggerEl = document.querySelector(`button[data-bs-target="${hash}"]`);
-        if (triggerEl) {
-          const tab = new bootstrap.Tab(triggerEl);
-          tab.show();
-        }
+    const CATEGORIES = [
+      {
+        id: 'sekolah',
+        kicker: 'Kategori 1 • Pendidikan & ERP Sekolah',
+        title: 'Ekosistem Akademik PKBM Madina Islamic Premier School (MIPS)',
+        subtitle: '6 sistem terintegrasi: e-Rapor CI4, SIM Santri, SIM Guru, Portal PMB, Persuratan & TV Pengumuman.',
+        kickerClass: 'kicker-sekolah',
+        icon: 'fa-school'
+      },
+      {
+        id: 'kowpi',
+        kicker: 'Kategori 2 • Komunitas & EdTech',
+        title: 'Ekosistem Digital KOWPI (Komunitas Waris Planning Indonesia)',
+        subtitle: '5 platform komunitas: Notula Rapat CI4, LMS Kelas Online, Katalog Webinar, Ebook & Kampanye Leads.',
+        kickerClass: 'kicker-kowpi',
+        icon: 'fa-landmark'
+      },
+      {
+        id: 'yayasan',
+        kicker: 'Kategori 3 • Yayasan, Dakwah & Program Sosial',
+        title: 'Platform Sosial, Donasi & Program Lansia',
+        subtitle: '2 sistem sosial dengan Xendit Payment Webhook, multi-role portal & otomasi WhatsApp Gateway.',
+        kickerClass: 'kicker-yayasan',
+        icon: 'fa-hand-holding-heart'
+      },
+      {
+        id: 'event',
+        kicker: 'Kategori 4 • Event Akademik Resmi & Bisnis',
+        title: 'Operasional Event Formal & Point of Sale',
+        subtitle: '2 aplikasi production: Presensi Digital Sidang Promosi Doktor CI4 & POS Kasir Multi-Gudang.',
+        kickerClass: 'kicker-event',
+        icon: 'fa-award'
       }
-    });
+    ];
 
-    // Filter Table Guru
-    function filterGuruTable() {
-      const q = document.getElementById('searchGuru').value.toLowerCase();
-      const unit = document.getElementById('filterUnitGuru').value.toLowerCase();
-      const rows = document.querySelectorAll('#guruTableBody tr');
-      rows.forEach(row => {
-        const text = row.innerText.toLowerCase();
-        const matchesQ = !q || text.includes(q);
-        const matchesUnit = !unit || text.includes(unit);
-        row.style.display = (matchesQ && matchesUnit) ? '' : 'none';
+    const PROJECTS = [
+      // ===== KATEGORI 1: SEKOLAH & MIPS (6) =====
+      {
+        id: 'erapor-mips',
+        category: 'sekolah',
+        client: 'PKBM Madina Islamic Premier School',
+        title: 'e-Rapor Digital Terpadu (TAUD & Paket A/B/C)',
+        shortDesc: 'Sistem penilaian & penerbitan rapor digital modern berbasis CodeIgniter 4.7 yang mensinkronisasi data master santri & guru secara otomatis.',
+        fullDesc: 'Aplikasi e-Rapor Terpadu yang memfasilitasi dua jalur kurikulum sekaligus: Program TAUD (laporan naratif 3 Elemen Capaian Pembelajaran + foto kegiatan & skala BB/MB/BSH/BSB) serta Program Kesetaraan Paket A/B/C (MAPEL Umum, Diniyah, Hafalan Al-Qur\'an, Ujian Tasmi\' Kelas 6, Doa & Hadis, hingga Profil Lulusan).',
+        features: [
+          'Arsitektur Single Source of Truth — sinkronisasi database langsung dengan SIM Santri & SIM Guru',
+          'Login terpusat berbasis NIP guru dan manajemen hak akses Wali Kelas, Guru Mapel, & Admin',
+          'Import & Export massal nilai/hafalan berbasis Excel (PhpSpreadsheet) dengan validasi otomatis',
+          'Penerbitan Rapor PDF siap cetak (DomPDF) lengkap dengan tanda tangan & cap resmi sekolah'
+        ],
+        tech: ['PHP 8 / CI4.7', 'MySQL', 'DomPDF', 'PhpSpreadsheet', 'Bootstrap 5'],
+        icon: 'fa-file-certificate',
+        status: 'new',
+        statusLabel: 'Production • Baru',
+        demoUrl: null,
+        codebase: 'app-rapor (CI4.7)'
+      },
+      {
+        id: 'sim-santri',
+        category: 'sekolah',
+        client: 'PKBM Madina Islamic Premier School',
+        title: 'SIM Santri, Buku Induk Digital & Monitoring Alumni',
+        shortDesc: 'Digitalisasi data 360+ santri aktif, otomasi penomoran NIS resmi, histori mutasi, cetak lembar buku induk, dan live monitoring pendataan alumni.',
+        fullDesc: 'Sistem informasi kesiswaan inti untuk mencatat seluruh rekam jejak santri reguler maupun pindahan dari awal masuk hingga lulus. Kini diperluas dengan modul Live Progress Monitoring Pendataan Alumni & Kelas Akhir untuk memantau kelengkapan berkas kelulusan secara real-time.',
+        features: [
+          'Pencarian & filter multi-kriteria (Program, Rombel, Status Aktif/Alumni) pada 360+ data santri',
+          'Otomasi penomoran NIS terstandarisasi dan validasi integritas data NISN untuk Dapodik',
+          'Modul Live Progress Monitoring Alumni & Kelas Akhir serta Arsip Buku Induk Digital',
+          'Ekspor dan cetak Lembar Buku Induk resmi format PDF siap arsip institusi'
+        ],
+        tech: ['PHP CI3', 'MySQL', 'DataTables', 'FPDF', 'Bootstrap 5'],
+        icon: 'fa-user-graduate',
+        status: 'live',
+        statusLabel: 'Live Demo',
+        demoUrl: 'index.html',
+        codebase: 'app-datasantri (CI3)'
+      },
+      {
+        id: 'sim-tendik',
+        category: 'sekolah',
+        client: 'PKBM Madina Islamic Premier School',
+        title: 'SIM Tendik & Manajemen SDM Guru',
+        shortDesc: 'Portal direktori 40+ pendidik & staf kependidikan lengkap dengan mapping penugasan mapel, filter onsite/stay, dan bagan struktur organisasi.',
+        fullDesc: 'Sistem informasi SDM sekolah yang mengelola profil kepegawaian, pemetaan penugasan wali kelas dan guru mata pelajaran, status domisili pegawai (onsite/stay), serta arsip riwayat alumni pendidik.',
+        features: [
+          'Direktori terpusat 40+ tenaga pendidik & kependidikan dengan kontrol akses bertingkat (RBAC)',
+          'Visualisasi bagan hierarki struktur organisasi sekolah secara interaktif',
+          'Mapping penugasan guru & mata pelajaran yang terhubung ke modul e-Rapor',
+          'Filter status pegawai onsite/stay dan pelacakan statistik kunjungan portal'
+        ],
+        tech: ['PHP CI3', 'MySQL', 'RBAC', 'Org Chart', 'Bootstrap 5'],
+        icon: 'fa-chalkboard-teacher',
+        status: 'live',
+        statusLabel: 'Live Demo',
+        demoUrl: 'dataguru.html',
+        codebase: 'app-dataguru (CI3)'
+      },
+      {
+        id: 'portal-pmb',
+        category: 'sekolah',
+        client: 'PKBM Madina Islamic Premier School',
+        title: 'Portal PMB Online Terpadu',
+        shortDesc: 'Sistem pendaftaran murid baru berbasis conditional logic (Santri Baru vs Pindahan), kalkulasi paket infaq, dan cek hasil seleksi instan.',
+        fullDesc: 'Portal Penerimaan Murid Baru online yang mengotomatisasi alur pendaftaran calon santri dari pengisian biodata dinamis hingga pengumuman kelulusan dan migrasi data ke Buku Induk.',
+        features: [
+          'Formulir dinamis (Conditional Branching Logic) yang menyesuaikan field Santri Baru vs Pindahan',
+          'Kalkulator paket infaq masuk & rincian administrasi transparan untuk wali santri',
+          'Halaman pengecekan pengumuman hasil seleksi secara instan berbasis nomor pendaftaran',
+          'Panel operator untuk verifikasi berkas, ekspor data, dan sinkronisasi ke SIM Santri'
+        ],
+        tech: ['PHP CI3', 'MySQL', 'Conditional JS', 'Bootstrap 5'],
+        icon: 'fa-file-signature',
+        status: 'live',
+        statusLabel: 'Live Demo',
+        demoUrl: 'pmb.html',
+        codebase: 'app-pmb (CI3)'
+      },
+      {
+        id: 'portal-layanan',
+        category: 'sekolah',
+        client: 'PKBM Madina Islamic Premier School',
+        title: 'Portal Layanan Administrasi & Persuratan',
+        shortDesc: 'Gerbang layanan satu pintu (Single Entry Point) untuk pengajuan 7 jenis surat resmi, permohonan mutasi, aspirasi wali, dan cek status online.',
+        fullDesc: 'Menyederhanakan birokrasi tata usaha sekolah melalui layanan mandiri berbasis web — wali santri maupun staf dapat mengajukan permohonan surat resmi dan melacak progresnya tanpa antre manual.',
+        features: [
+          'Modul Permohonan 7 Jenis Surat Resmi (Aktif Belajar, Lulus, Rekomendasi, Dispensasi, SKTM, dll.)',
+          'Fitur Cek Status Permohonan mandiri menggunakan nomor tiket registrasi',
+          'Formulir pengajuan Mutasi Santri & kanal Aspirasi resmi yang terhubung ke admin WhatsApp',
+          'Dilengkapi halaman Link-Bio Gateway (LP-Bio-MIPS) untuk akses cepat seluruh aplikasi sekolah'
+        ],
+        tech: ['PHP CI3', 'MySQL', 'Ticket Tracking', 'Responsive UI'],
+        icon: 'fa-envelope-open-text',
+        status: 'prod',
+        statusLabel: 'Production',
+        demoUrl: null,
+        codebase: 'app-portal & LP-Bio-MIPS'
+      },
+      {
+        id: 'tv-pengumuman',
+        category: 'sekolah',
+        client: 'PKBM Madina Islamic Premier School',
+        title: 'Digital Signage & TV Pengumuman Sekolah',
+        shortDesc: 'Layar informasi digital real-time di lingkungan sekolah dengan slider pengumuman otomatis, jadwal waktu sholat harian, dan alarm jadwal.',
+        fullDesc: 'Aplikasi display TV/kiosk sekolah berbasis web yang menampilkan pengumuman terbaru, informasi kegiatan, jadwal sholat otomatis beserta pesan pengingat, serta trigger alarm/bel jadwal via polling AJAX.',
+        features: [
+          'AJAX Live Polling — pembaruan slider pengumuman & alarm otomatis tanpa perlu reload layar TV',
+          'Integrasi Jadwal Sholat harian dinamis lengkap dengan pesan pengingat waktu ibadah',
+          'Panel Admin untuk mengatur playlist pengumuman, background visual, dan jadwal alarm',
+          'Antarmuka layar lebar modern menggunakan Tailwind CSS yang tajam di TV/proyektor'
+        ],
+        tech: ['PHP CI3', 'Tailwind CSS', 'AJAX Polling', 'MySQL'],
+        icon: 'fa-tv',
+        status: 'prod',
+        statusLabel: 'Production',
+        demoUrl: null,
+        codebase: 'LP-Pengumuman (CI3)'
+      },
+
+      // ===== KATEGORI 2: KOWPI & EDTECH (5) =====
+      {
+        id: 'notula-kowpi',
+        category: 'kowpi',
+        client: 'KOWPI — Komunitas Waris Planning Indonesia',
+        title: 'Sistem Notula & Daftar Hadir Rapat Digital',
+        shortDesc: 'Manajemen agenda rapat, pencatatan notula & keputusan resmi, meja presensi tanda tangan digital stylus/touch, serta direktori arsip & galeri.',
+        fullDesc: 'Platform tata kelola rapat terpadu berbasis CodeIgniter 4 untuk KOWPI.id — mendigitalisasi seluruh siklus rapat mulai dari agenda, tanda tangan kehadiran peserta di tablet, dokumentasi foto kegiatan, hingga cetak notula resmi.',
+        features: [
+          'Meja Presensi Mandiri dengan tanda tangan digital (HTML5 Canvas mendukung touch & stylus tablet)',
+          'Editor pencatatan Notula, Keputusan Resmi, dan tindak lanjut rapat terstruktur',
+          'Modul Dokumentasi Galeri Kegiatan & Direktori Arsip Rapat terpusat',
+          'Ekspor daftar hadir & notula rapat resmi ke format PDF dan Excel'
+        ],
+        tech: ['PHP 8 / CI4', 'MySQL', 'HTML5 Canvas', 'PDF/Excel Export'],
+        icon: 'fa-clipboard-list',
+        status: 'new',
+        statusLabel: 'Production • Baru',
+        demoUrl: null,
+        codebase: 'app-notula-kowpi (CI4)'
+      },
+      {
+        id: 'kelas-kowpi',
+        category: 'kowpi',
+        client: 'KOWPI — kelas.kowpi.id',
+        title: 'LMS Kelas Online & Sistem Afiliasi KOWPI',
+        shortDesc: 'Platform manajemen kelas daring multi-subdomain (kelaswakaf, kelaswaris, kelassehat) lengkap dengan absensi, ujian online, dan modul afiliasi.',
+        fullDesc: 'Sistem Learning Management System (LMS) yang dirancang untuk menampung berbagai seri kelas edukasi KOWPI di bawah arsitektur subdomain dinamis dengan dashboard peserta, pengajar, dan mitra afiliasi.',
+        features: [
+          'Arsitektur Multi-Subdomain dinamis (kelaswakaf.kowpi.id, kelaswaris.kowpi.id, dll.)',
+          'Modul Absensi Peserta otomatis dan sistem Ujian/Evaluasi Online (Exam Controller)',
+          'Sistem Affiliate Tracking & komisi untuk mitra penyebar program edukasi',
+          'Portal Customer & Admin untuk pengelolaan kelas, materi, dan riwayat keikutsertaan'
+        ],
+        tech: ['PHP CI3', 'MySQL', 'Multi-Subdomain', 'Affiliate & Exam'],
+        icon: 'fa-chalkboard',
+        status: 'prod',
+        statusLabel: 'Production',
+        demoUrl: null,
+        codebase: 'app-kelaskowpi (CI3)'
+      },
+      {
+        id: 'webinar-kowpi',
+        category: 'kowpi',
+        client: 'KOWPI — webinar.kowpi.id',
+        title: 'Katalog Webinar Series KOWPI',
+        shortDesc: 'Direktori publikasi & arsip rangkaian webinar resmi dengan instant client-side category filtering, detail pemateri, dan registrasi cepat.',
+        fullDesc: 'Portal katalog webinar interaktif berkecepatan tinggi yang memungkinkan pengunjung menyaring agenda webinar (Akan Datang, Selesai, Semua) secara instan di sisi klien tanpa beban server.',
+        features: [
+          'Instant Client-Side Category Filtering berbasis Vanilla JavaScript ES6+',
+          'Kartu event modular dengan informasi jadwal, pemateri, dan status ketersediaan',
+          'Integrasi tautan registrasi langsung & desain responsif mobile-first',
+          'Ringan, cepat dimuat, dan siap deploy statis di GitHub Pages maupun cPanel'
+        ],
+        tech: ['HTML5', 'Modern CSS', 'JavaScript ES6+', 'Filter Engine'],
+        icon: 'fa-video',
+        status: 'live',
+        statusLabel: 'Live Demo',
+        demoUrl: 'webinar/index.html',
+        codebase: 'LP-webinar-katalog'
+      },
+      {
+        id: 'ebook-kowpi',
+        category: 'kowpi',
+        client: 'KOWPI — katalog ebook resmi',
+        title: 'Perpustakaan Ebook Digital KOWPI',
+        shortDesc: 'Katalog buku elektronik modern dengan pencarian judul instan, klasifikasi kategori, sinopsis lengkap, rating pembaca, dan download gateway.',
+        fullDesc: 'Perpustakaan digital berdesain modern untuk mendistribusikan literasi perencanaan waris, wasiat, dan fikih harta secara terstruktur dan nyaman dibaca di berbagai ukuran layar.',
+        features: [
+          'Mesin pencarian instan & filter genre/kategori buku elektronik',
+          'Tampilan CSS Grid modern dengan kartu buku interaktif, sinopsis, dan ulasan pembaca',
+          'Download gateway terstruktur untuk mengarahkan pembaca ke materi resmi',
+          'Optimal di perangkat seluler maupun layar desktop'
+        ],
+        tech: ['HTML5', 'CSS Grid', 'Dynamic Search JS', 'Responsive UI'],
+        icon: 'fa-book-open',
+        status: 'live',
+        statusLabel: 'Live Demo',
+        demoUrl: 'ebook/index.html',
+        codebase: 'LP-ebook-katalog'
+      },
+      {
+        id: 'lp-kampanye-kowpi',
+        category: 'kowpi',
+        client: 'KOWPI — Kampanye Edukasi & Wakaf',
+        title: 'Suite Landing Page Lead Generation & Event Wakaf',
+        shortDesc: 'Kumpulan landing page konversi tinggi: Distribusi Ebook Fikih Anak Yatim (CI4 + Tailwind), Webinar Wakaf Produktif (Gratis vs Infaq), dan presensi ringan.',
+        fullDesc: 'Tiga platform kampanye digital KOWPI yang dioptimalkan untuk konversi leads dan operasional event: otomatisasi pengiriman tautan ebook via email, validasi peserta infaq via WhatsApp Redirect, serta sistem presensi webinar ringan.',
+        features: [
+          'LP Ebook Fikih Anak Yatim (CI4 + Tailwind CSS): Lead capture Nama/Email/WA & auto-email unduhan',
+          'LP Webinar Wakaf Produktif (CI3 + MySQL): Alur ganda peserta Gratis vs Infaq + validasi WA',
+          'LP Webinar Wakaf 2026 (PHP Flat-file): Presensi mandiri & counter ringan tanpa ketergantungan DB',
+          'Copywriting terstruktur dan upsell konsultasi privat terintegrasi'
+        ],
+        tech: ['PHP CI4 & CI3', 'Tailwind CSS', 'Auto-Email', 'WA Redirect'],
+        icon: 'fa-bullhorn',
+        status: 'prod',
+        statusLabel: 'Production',
+        demoUrl: null,
+        codebase: 'LP-yatim, LP-wakaf-produktif'
+      },
+
+      // ===== KATEGORI 3: YAYASAN & SOSIAL (2) =====
+      {
+        id: 'lansia-mengaji',
+        category: 'yayasan',
+        client: 'Program Sosial Lansia Mengaji',
+        title: 'Platform Lansia Mengaji & Crowdfunding Donasi',
+        shortDesc: 'Bimbingan Al-Qur\'an daring ramah lansia berbasis CI4 dengan portal 5 peran (Admin–Peserta) serta penggalangan donasi otomatis via Xendit Webhook.',
+        fullDesc: 'Platform pendidikan Al-Qur\'an khusus warga lanjut usia yang menggabungkan manajemen kelas pembelajaran daring dengan transparansi penggalangan dana bulanan real-time menggunakan payment gateway Xendit.',
+        features: [
+          'Integrasi Xendit Payment Gateway Webhook untuk verifikasi donasi otomatis secara real-time',
+          'Progress bar transparansi target donasi bulanan & daftar donatur publik di halaman utama',
+          'Arsitektur Multi-Role lengkap: Admin, Koordinator, Operator, Pengajar, dan Peserta',
+          'Manajemen kelas aktif, jadwal bimbingan, dan distribusi materi ajar daring'
+        ],
+        tech: ['PHP 8 / CI4', 'MySQL', 'Xendit Webhook', 'Multi-Role RBAC'],
+        icon: 'fa-hand-holding-heart',
+        status: 'new',
+        statusLabel: 'Production • Baru',
+        demoUrl: null,
+        codebase: 'app-lansiamengaji (CI4)'
+      },
+      {
+        id: 'pesantren-lansia',
+        category: 'yayasan',
+        client: 'Yayasan Bina Dakwah Sunnah',
+        title: 'Sistem Pendaftaran Pesantren Lansia (SIPL)',
+        shortDesc: 'Sistem pendaftaran, booking kamar/kuota, manajemen pembayaran, dan notifikasi otomatis WhatsApp Gateway dengan UI/UX aksesibel khusus lansia.',
+        fullDesc: 'Aplikasi manajemen pendaftaran program Pesantren Lansia (SIPL) yang dirancang dengan tipografi besar, navigasi sangat sederhana untuk lansia/keluarga pendaftar, serta otomasi notifikasi status melalui WhatsApp Gateway.',
+        features: [
+          'Alur booking kuota, pendaftaran singkat, dan pelacakan status pembayaran terotomasi',
+          'Integrasi WhatsApp Gateway API (Wablas/Fonnte) & Webhook + Cron Job pengingat jadwal',
+          'UI/UX ramah lanjut usia dengan kontras tinggi, font besar, dan langkah formulir minimalis',
+          'Panel admin untuk manajemen peserta, pembayaran, poster kegiatan, dan artikel testimoni'
+        ],
+        tech: ['PHP CI3', 'MySQL', 'WA Gateway API', 'Webhook & Cron'],
+        icon: 'fa-mosque',
+        status: 'prod',
+        statusLabel: 'Production',
+        demoUrl: null,
+        codebase: 'app-sanlat & app-sansia'
+      },
+
+      // ===== KATEGORI 4: EVENT AKADEMIK & BISNIS (2) =====
+      {
+        id: 'absen-doktor',
+        category: 'event',
+        client: 'Sidang Terbuka Promosi Doktor — FIAI UII',
+        title: 'Sistem Presensi & Undangan Digital Sidang Doktor',
+        shortDesc: 'Meja presensi onsite 100+ tamu VVIP berbasis CI4 dengan tanda tangan Pen Tablet Canvas, Live Attendance Board TV real-time, dan Berita Acara PDF.',
+        fullDesc: 'Sistem presensi resmi yang dikembangkan dan digunakan pada Sidang Terbuka Promosi Doktor — menghilangkan antrean buku tamu kertas dengan pencarian instan, tanda tangan digital langsung di pen tablet, serta tampilan layar lebar proyektor auditorium.',
+        features: [
+          'Instant Guest Search (nama, instansi, kode tamu, WA) dan pemisahan Tamu Terundang vs Umum',
+          'HTML5 Canvas Digital Signature untuk pen tablet / touchscreen (disimpan sebagai base64 PNG)',
+          'Live Attendance Board TV/Proyektor dengan auto-polling metrik kehadiran & ucapan doa',
+          'Ekspor otomatis Berita Acara Presensi resmi berkop institusi ke PDF & Excel'
+        ],
+        tech: ['PHP 8 / CI4', 'HTML5 Canvas', 'Live Board API', 'PDF & Excel'],
+        icon: 'fa-pen-nib',
+        status: 'live',
+        statusLabel: 'Live Demo',
+        demoUrl: 'absendoktor.html',
+        codebase: 'app-undangan-doktor (CI4)'
+      },
+      {
+        id: 'pos-kasir',
+        category: 'event',
+        client: 'Operasional Ritel & Niaga',
+        title: 'Aplikasi POS Kasir & Inventori Multi-Gudang',
+        shortDesc: 'Sistem Point of Sale (POS) desktop & mobile lengkap dengan manajemen stok multi-gudang, cetak barcode, retur, piutang tempo, dan laporan invoice.',
+        fullDesc: 'Aplikasi kasir dan pengelolaan stok berbasis CodeIgniter 4 untuk mendukung transaksi ritel cepat, kontrol inventori lintas gudang, serta pelaporan keuangan penjualan dan pengeluaran harian.',
+        features: [
+          'Antarmuka POS Kasir Desktop & Mobile dengan dukungan setting printer struk & cetak barcode',
+          'Manajemen Inventori Multi-Gudang, transfer stok antar gudang, serta notifikasi stok menipis',
+          'Pencatatan Penjualan Tunai/Tempo, Pembelian, Retur, Pengeluaran, dan notifikasi piutang',
+          'Laporan penjualan per invoice & per item serta fitur Backup Database terintegrasi'
+        ],
+        tech: ['PHP 8 / CI4', 'MySQL', 'Barcode & Thermal', 'Multi-Warehouse'],
+        icon: 'fa-cash-register',
+        status: 'prod',
+        statusLabel: 'Production',
+        demoUrl: null,
+        codebase: 'app-kasir (CI4)'
+      }
+    ];
+
+    let activeFilter = 'all';
+
+    function applyFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
       });
+      renderProjects();
     }
 
-    // Filter Table Santri
-    function filterSantriTable() {
-      const q = document.getElementById('searchSantri').value.toLowerCase();
-      const prog = document.getElementById('filterProgramSantri').value.toLowerCase();
-      const rows = document.querySelectorAll('#santriTableBody tr');
-      rows.forEach(row => {
-        const text = row.innerText.toLowerCase();
-        const matchesQ = !q || text.includes(q);
-        const matchesProg = !prog || text.includes(prog);
-        row.style.display = (matchesQ && matchesProg) ? '' : 'none';
-      });
+    function createCardHTML(p) {
+      const statusClass = p.status === 'live' ? 'status-live' : (p.status === 'new' ? 'status-new' : 'status-prod');
+      const techHTML = p.tech.slice(0, 4).map(t => `<span class="badge-tech">${t}</span>`).join('');
+      const actionHTML = p.demoUrl
+        ? `<a href="${p.demoUrl}" class="btn-card-live"><i class="fas fa-external-link-alt"></i> Buka Live Demo</a>
+           <button type="button" class="btn-card-detail" onclick="openProjectModal('${p.id}')" title="Lihat Detail Arsitektur"><i class="fas fa-info-circle"></i> Detail</button>`
+        : `<button type="button" class="btn-card-detail full" onclick="openProjectModal('${p.id}')"><i class="fas fa-layer-group text-info"></i> Lihat Arsitektur &amp; Fitur &rarr;</button>`;
+
+      return `
+        <div class="col-md-6 col-xl-4">
+          <article class="project-card theme-${p.category}">
+            <div class="card-top-row">
+              <div class="proj-icon icon-${p.category}">
+                <i class="fas ${p.icon}"></i>
+              </div>
+              <span class="status-badge ${statusClass}">${p.statusLabel}</span>
+            </div>
+            <div class="proj-client">${p.client}</div>
+            <h3 class="proj-title">${p.title}</h3>
+            <p class="proj-desc">${p.shortDesc}</p>
+            <div class="proj-tech-row">${techHTML}</div>
+            <div class="card-actions">${actionHTML}</div>
+          </article>
+        </div>
+      `;
     }
 
-    // PMB Conditional Logic Demo
-    function setJalurPmb(jalur) {
-      const btnBaru = document.getElementById('btnJalurBaru');
-      const btnPindahan = document.getElementById('btnJalurPindahan');
-      const fieldsBaru = document.getElementById('fieldsSantriBaru');
-      const fieldsPindahan = document.getElementById('fieldsSantriPindahan');
-      const selBiaya = document.getElementById('selectBiaya');
+    function renderProjects() {
+      const q = (document.getElementById('projectSearch').value || '').trim().toLowerCase();
+      const container = document.getElementById('projectsContainer');
+      const emptyState = document.getElementById('emptyProjectsState');
 
-      if (jalur === 'baru') {
-        btnBaru.style.background = 'rgba(14,165,233,0.15)';
-        btnBaru.style.borderColor = '#38bdf8';
-        btnPindahan.style.background = 'rgba(255,255,255,0.02)';
-        btnPindahan.style.borderColor = 'rgba(255,255,255,0.2)';
-        fieldsBaru.style.display = 'block';
-        fieldsPindahan.style.display = 'none';
-        selBiaya.value = '8000000';
-      } else {
-        btnPindahan.style.background = 'rgba(245,158,11,0.15)';
-        btnPindahan.style.borderColor = '#fbbf24';
-        btnBaru.style.background = 'rgba(255,255,255,0.02)';
-        btnBaru.style.borderColor = 'rgba(255,255,255,0.2)';
-        fieldsBaru.style.display = 'none';
-        fieldsPindahan.style.display = 'block';
-        selBiaya.value = '9000000';
-      }
-    }
-
-    function updateBiayaDisplay() {
-      const val = document.getElementById('selectBiaya').value;
-      if (val === 'custom') {
-        const nominal = prompt('Masukkan nominal infaq/uang masuk sukarela (Rp):', '12000000');
-        if (nominal) {
-          alert('Nominal tersimpan: Rp ' + parseInt(nominal).toLocaleString('id-ID'));
+      const filtered = PROJECTS.filter(p => {
+        if (activeFilter === 'live' && !p.demoUrl) return false;
+        if (activeFilter !== 'all' && activeFilter !== 'live' && p.category !== activeFilter) return false;
+        if (q) {
+          const hay = `${p.title} ${p.client} ${p.shortDesc} ${p.fullDesc} ${p.tech.join(' ')} ${p.codebase}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('d-none');
+        return;
       }
+      emptyState.classList.add('d-none');
+
+      let html = '';
+      CATEGORIES.forEach(cat => {
+        const items = filtered.filter(p => p.category === cat.id);
+        if (items.length === 0) return;
+
+        html += `
+          <div class="category-group" data-cat="${cat.id}">
+            <div class="category-header">
+              <div>
+                <span class="cat-kicker ${cat.kickerClass}"><i class="fas ${cat.icon}"></i> ${cat.kicker}</span>
+                <h2 class="cat-heading">${cat.title}</h2>
+                <div class="cat-subtext">${cat.subtitle}</div>
+              </div>
+              <span class="badge rounded-pill px-3 py-2" style="background:rgba(255,255,255,0.05); border:1px solid var(--border-subtle); color:var(--text-secondary); font-size:0.75rem;">
+                ${items.length} Proyek
+              </span>
+            </div>
+            <div class="row g-4">
+              ${items.map(createCardHTML).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
     }
 
-    function simulateSubmitPmb() {
-      alert('Pendaftaran Berhasil Disimulasikan!\n\nNo. Pendaftaran: PMB-2026-0042\nKode Verifikasi: MIPS-OK-26\nData siap diteruskan ke SIM Santri (Buku Induk).');
+    function openProjectModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      const cat = CATEGORIES.find(c => c.id === p.category);
+      const statusClass = p.status === 'live' ? 'status-live' : (p.status === 'new' ? 'status-new' : 'status-prod');
+
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="cat-kicker ${cat.kickerClass} mb-0"><i class="fas ${cat.icon}"></i> ${cat.kicker}</span>
+        <span class="status-badge ${statusClass}">${p.statusLabel}</span>
+      `;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalClient').innerHTML = `<i class="fas fa-building me-1"></i> ${p.client}`;
+      document.getElementById('modalDesc').textContent = p.fullDesc;
+      document.getElementById('modalFeatures').innerHTML = p.features.map(f => `<li class="mb-1">${f}</li>`).join('');
+      document.getElementById('modalTech').innerHTML = p.tech.map(t => `<span class="badge-tech">${t}</span>`).join('');
+      document.getElementById('modalCodebase').innerHTML = `<i class="fas fa-code-branch text-info me-1"></i> ${p.codebase}`;
+
+      const ctaEl = document.getElementById('modalCta');
+      ctaEl.innerHTML = p.demoUrl
+        ? `<a href="${p.demoUrl}" class="btn btn-sm btn-success rounded-pill px-3 fw-bold"><i class="fas fa-external-link-alt me-1"></i> Buka Live Demo</a>
+           <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-dismiss="modal">Tutup</button>`
+        : `<button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-dismiss="modal">Tutup</button>`;
+
+      new bootstrap.Modal(document.getElementById('projectDetailModal')).show();
     }
 
-    // Modal Buku Induk
-    function openBukuIndukModal(nama, nis, program, jalur, wali) {
-      document.getElementById('biNama').innerText = nama;
-      document.getElementById('biNis').innerText = nis;
-      document.getElementById('biProgram').innerText = program;
-      document.getElementById('biJalur').innerText = jalur;
-      document.getElementById('biWali').innerText = wali;
-      const modal = new bootstrap.Modal(document.getElementById('modalBukuInduk'));
-      modal.show();
-    }
-
-    function showOrgModal() {
-      alert('Struktur Organisasi PKBM MIPS:\n- Ketua Yayasan: Pembina Utama\n- Kepala Satuan Pendidikan: Ust. Ahmad Fauzan, S.Pd.I\n- Unit Tahfidz SaQu: Usth. Siti Khadijah\n- Administrasi & IT: Ust. Hendra Setiawan, S.Kom');
-    }
-
-    // Copy to clipboard helper
     function copyText(elemId) {
       const text = document.getElementById(elemId).innerText;
       navigator.clipboard.writeText(text).then(() => {
-        alert('Teks berhasil disalin ke clipboard!');
-      }).catch(err => {
-        alert('Gagal menyalin: ' + err);
+        const toast = document.getElementById('copyToast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2400);
       });
     }
+
+    document.addEventListener('DOMContentLoaded', renderProjects);
   </script>
 
-
-<!-- FLOATING DEMO NAVIGATION SWITCHER -->
-<style>
-.demo-suite-bar {
-  position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 999999;
-  background: rgba(15, 23, 42, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(14, 165, 233, 0.35);
-  border-radius: 50px;
-  padding: 6px 14px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 12px 35px rgba(0,0,0,0.5), 0 0 25px rgba(14,165,233,0.25);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  transition: all 0.3s ease;
-  max-width: 96vw;
-  overflow-x: auto;
-}
-.demo-suite-bar::-webkit-scrollbar { display: none; }
-.demo-suite-bar:hover {
-  border-color: rgba(14, 165, 233, 0.6);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 35px rgba(14,165,233,0.35);
-}
-.demo-suite-bar .suite-brand {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #38bdf8;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  margin-right: 2px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding-right: 10px;
-  border-right: 1px solid rgba(255,255,255,0.15);
-  white-space: nowrap;
-}
-.demo-suite-bar a.demo-pill {
-  padding: 6px 13px;
-  border-radius: 50px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-decoration: none;
-  color: rgba(255,255,255,0.85);
-  transition: all 0.2s ease;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.demo-suite-bar a.demo-pill:hover {
-  color: #ffffff;
-  background: rgba(255,255,255,0.12);
-  transform: translateY(-1px);
-}
-.demo-suite-bar a.demo-pill.active {
-  background: linear-gradient(135deg, #0284c7, #0ea5e9);
-  color: #ffffff !important;
-  box-shadow: 0 3px 12px rgba(14, 165, 233, 0.45);
-}
-.demo-suite-bar .career-link {
-  color: #34d399;
-  font-size: 0.78rem;
-  font-weight: 800;
-  text-decoration: none;
-  padding-left: 10px;
-  border-left: 1px solid rgba(255,255,255,0.15);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-.demo-suite-bar .career-link:hover {
-  color: #a7f3d0;
-  transform: translateY(-1px);
-}
-@media (max-width: 768px) {
+  <!-- FLOATING DEMO NAVIGATION SWITCHER -->
+  <style>
   .demo-suite-bar {
-    bottom: 10px;
-    padding: 4px 6px;
-    gap: 3px;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999999;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    border-radius: 50px;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.5), 0 0 25px rgba(14,165,233,0.22);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    transition: all 0.3s ease;
     max-width: 96vw;
-    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
   }
-  .demo-suite-bar .suite-brand { display: none; }
-  .demo-suite-bar a.demo-pill,
+  .demo-suite-bar::-webkit-scrollbar { display: none; }
+  .demo-suite-bar .suite-brand {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #38bdf8;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-right: 2px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-right: 10px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    white-space: nowrap;
+  }
+  .demo-suite-bar a.demo-pill {
+    padding: 6px 13px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .demo-suite-bar a.demo-pill:hover {
+    color: #ffffff;
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-1px);
+  }
+  .demo-suite-bar a.demo-pill.active {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+    color: #ffffff !important;
+    box-shadow: 0 3px 12px rgba(14, 165, 233, 0.45);
+  }
   .demo-suite-bar .career-link {
-    font-size: 0.68rem;
-    padding: 5px 8px;
-    gap: 4px;
+    color: #34d399;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255,255,255,0.15);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
   }
-}
-</style>
-<div class="demo-suite-bar">
-  <div class="suite-brand">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-    <span>PORTFOLIO</span>
+  .demo-suite-bar .career-link:hover {
+    color: #a7f3d0;
+    transform: translateY(-1px);
+  }
+  @media (max-width: 768px) {
+    .demo-suite-bar {
+      bottom: 10px;
+      padding: 4px 6px;
+      gap: 3px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .demo-suite-bar .suite-brand { display: none; }
+    .demo-suite-bar a.demo-pill,
+    .demo-suite-bar .career-link {
+      font-size: 0.68rem;
+      padding: 5px 8px;
+      gap: 4px;
+    }
+  }
+  </style>
+  <div class="demo-suite-bar">
+    <div class="suite-brand">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <span>PORTFOLIO</span>
+    </div>
+    <a href="portfolio.html" class="demo-pill active">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Overview</span>
+    </a>
+    <a href="index.html" class="demo-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Data Santri</span>
+    </a>
+    <a href="dataguru.html" class="demo-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Data Guru</span>
+    </a>
+    <a href="pmb.html" class="demo-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Portal PMB</span>
+    </a>
+    <a href="absendoktor.html" class="demo-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg>
+      <span>Absen Digital</span>
+    </a>
+    <a href="webinar/index.html" class="demo-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      <span>Webinar</span>
+    </a>
+    <a href="ebook/index.html" class="demo-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Ebook</span>
+    </a>
+    <a href="cv.html" class="career-link">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <span>CV ATS Resmi</span>
+    </a>
   </div>
-  <a href="index.html" class="demo-pill ">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-    <span>Data Santri</span>
-  </a>
-  <a href="dataguru.html" class="demo-pill ">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    <span>Data Guru</span>
-  </a>
-  <a href="pmb.html" class="demo-pill ">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-    <span>Portal PMB</span>
-  </a>
-  <a href="absendoktor.html" class="demo-pill ">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg>
-    <span>Absen Digital</span>
-  </a>
-  <a href="webinar/index.html" class="demo-pill ">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-    <span>Webinar KOWPI</span>
-  </a>
-  <a href="ebook/index.html" class="demo-pill ">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-    <span>Ebook KOWPI</span>
-  </a>
-  <a href="portfolio.html" class="career-link active">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-    <span>CV &amp; Kit</span>
-  </a>
-</div>
 </body>
 </html>
