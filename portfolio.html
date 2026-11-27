@@ -1356,7 +1356,8 @@ Deskripsi: Sistem meja presensi onsite untuk 100+ tamu VVIP sidang promosi dokto
         status: 'new',
         statusLabel: 'Production • Baru',
         demoUrl: null,
-        codebase: 'app-notula-kowpi (CI4)'
+        githubUrl: 'https://github.com/PrestianHanif/ci4-meeting-minutes-attendance',
+        codebase: 'ci4-meeting-minutes-attendance (CI4)'
       },
       {
         id: 'kelas-kowpi',
@@ -1458,7 +1459,8 @@ Deskripsi: Sistem meja presensi onsite untuk 100+ tamu VVIP sidang promosi dokto
         status: 'new',
         statusLabel: 'Production • Baru',
         demoUrl: null,
-        codebase: 'app-lansiamengaji (CI4)'
+        githubUrl: 'https://github.com/PrestianHanif/ci4-crowdfunding-lms-xendit',
+        codebase: 'ci4-crowdfunding-lms-xendit (CI4)'
       },
       {
         id: 'pesantren-lansia',
@@ -1500,7 +1502,8 @@ Deskripsi: Sistem meja presensi onsite untuk 100+ tamu VVIP sidang promosi dokto
         status: 'live',
         statusLabel: 'Live Demo',
         demoUrl: 'absendoktor.html',
-        codebase: 'app-undangan-doktor (CI4)'
+        githubUrl: 'https://github.com/PrestianHanif/ci4-doctoral-attendance',
+        codebase: 'ci4-doctoral-attendance (CI4)'
       },
       {
         id: 'pos-kasir',
@@ -1537,10 +1540,17 @@ Deskripsi: Sistem meja presensi onsite untuk 100+ tamu VVIP sidang promosi dokto
     function createCardHTML(p) {
       const statusClass = p.status === 'live' ? 'status-live' : (p.status === 'new' ? 'status-new' : 'status-prod');
       const techHTML = p.tech.slice(0, 4).map(t => `<span class="badge-tech">${t}</span>`).join('');
+      const ghBtn = p.githubUrl
+        ? `<a href="${p.githubUrl}" target="_blank" class="btn-card-detail" title="Lihat Source Code di GitHub"><i class="fab fa-github"></i> Kode</a>`
+        : '';
       const actionHTML = p.demoUrl
-        ? `<a href="${p.demoUrl}" class="btn-card-live"><i class="fas fa-external-link-alt"></i> Buka Live Demo</a>
-           <button type="button" class="btn-card-detail" onclick="openProjectModal('${p.id}')" title="Lihat Detail Arsitektur"><i class="fas fa-info-circle"></i> Detail</button>`
-        : `<button type="button" class="btn-card-detail full" onclick="openProjectModal('${p.id}')"><i class="fas fa-layer-group text-info"></i> Lihat Arsitektur &amp; Fitur &rarr;</button>`;
+        ? `<a href="${p.demoUrl}" class="btn-card-live"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+           ${ghBtn}
+           <button type="button" class="btn-card-detail" onclick="openProjectModal('${p.id}')" title="Lihat Detail Arsitektur"><i class="fas fa-info-circle"></i></button>`
+        : (p.githubUrl
+            ? `<button type="button" class="btn-card-detail full" onclick="openProjectModal('${p.id}')"><i class="fas fa-layer-group text-info"></i> Arsitektur</button>
+               ${ghBtn}`
+            : `<button type="button" class="btn-card-detail full" onclick="openProjectModal('${p.id}')"><i class="fas fa-layer-group text-info"></i> Lihat Arsitektur &amp; Fitur &rarr;</button>`);
 
       return `
         <div class="col-md-6 col-xl-4">
@@ -1628,10 +1638,13 @@ Deskripsi: Sistem meja presensi onsite untuk 100+ tamu VVIP sidang promosi dokto
       document.getElementById('modalCodebase').innerHTML = `<i class="fas fa-code-branch text-info me-1"></i> ${p.codebase}`;
 
       const ctaEl = document.getElementById('modalCta');
-      ctaEl.innerHTML = p.demoUrl
-        ? `<a href="${p.demoUrl}" class="btn btn-sm btn-success rounded-pill px-3 fw-bold"><i class="fas fa-external-link-alt me-1"></i> Buka Live Demo</a>
-           <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-dismiss="modal">Tutup</button>`
-        : `<button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-dismiss="modal">Tutup</button>`;
+      const modalGh = p.githubUrl
+        ? `<a href="${p.githubUrl}" target="_blank" class="btn btn-sm btn-outline-info rounded-pill px-3 fw-bold"><i class="fab fa-github me-1"></i> Source Code</a>`
+        : '';
+      const modalDemo = p.demoUrl
+        ? `<a href="${p.demoUrl}" class="btn btn-sm btn-success rounded-pill px-3 fw-bold"><i class="fas fa-external-link-alt me-1"></i> Buka Live Demo</a>`
+        : '';
+      ctaEl.innerHTML = `${modalDemo}${modalGh}<button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-dismiss="modal">Tutup</button>`;
 
       new bootstrap.Modal(document.getElementById('projectDetailModal')).show();
     }
